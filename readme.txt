@@ -100,6 +100,12 @@ WebberZone Snippetz is one of the many plugins developed by WebberZone. Check ou
 
 == Changelog ==
 
+= 2.4.6 =
+
+**Changed**
+
+* Settings reset confirmations now use accessible dialogs.
+
 = 2.4.5 =
 
 Release date: 21 November 2026
