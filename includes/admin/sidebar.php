@@ -7,7 +7,7 @@
 
 ?>
 <div class="postbox-container">
-	<a href="https://wzn.io/donate-wz" target="_blank" rel="noopener noreferrer"><img src="<?php echo esc_url( WZ_SNIPPETZ_URL . 'includes/admin/images/support.webp' ); ?>" alt="<?php esc_attr_e( 'Support WebberZone Snippetz', 'add-to-all' ); ?>" style="max-width: 100%; height: auto;"></a>
+	<a href="https://webberzone.com/go/donate-wz" target="_blank" rel="noopener noreferrer"><img src="<?php echo esc_url( WZ_SNIPPETZ_URL . 'includes/admin/images/support.webp' ); ?>" alt="<?php esc_attr_e( 'Support WebberZone Snippetz', 'add-to-all' ); ?>" style="max-width: 100%; height: auto;"></a>
 
 	<div id="qlinksdiv" class="postbox meta-box-sortables">
 		<h2 class="metabox-holder"><span><?php esc_html_e( 'Quick links', 'add-to-all' ); ?></span></h2>
