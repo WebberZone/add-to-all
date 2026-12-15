@@ -22,9 +22,10 @@ class Test_ATA_Snippet_Access extends WP_UnitTestCase {
 	private function snippet( $status, $type = 'ata_snippets' ) {
 		return self::factory()->post->create(
 			array(
-				'post_type'    => $type,
-				'post_status'  => $status,
-				'post_content' => '<p>snippet-marker</p>',
+				'post_type'     => $type,
+				'post_status'   => 'protected' === $status ? 'publish' : $status,
+				'post_password' => 'protected' === $status ? 'secret' : '',
+				'post_content'  => '<p>snippet-marker</p>',
 			)
 		);
 	}
@@ -56,6 +57,7 @@ class Test_ATA_Snippet_Access extends WP_UnitTestCase {
 	public function provider() {
 		return array(
 			'published to a visitor'         => array( 'publish', 'ata_snippets', '', true ),
+			'password-protected to a visitor' => array( 'protected', 'ata_snippets', '', false ),
 			'draft to a visitor'             => array( 'draft', 'ata_snippets', '', false ),
 			'draft to a subscriber'          => array( 'draft', 'ata_snippets', 'subscriber', false ),
 			'draft to an administrator'      => array( 'draft', 'ata_snippets', 'administrator', true ),
