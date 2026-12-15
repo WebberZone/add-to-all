@@ -60,7 +60,10 @@ jobs:
         run: bash phpunit/install.sh wordpress_test root root 127.0.0.1:3306 7.1
 
       - name: Run PHPUnit
-        run: composer phpunit
+        run: |
+          set -o pipefail
+          composer phpunit | tee phpunit-output.txt
+          if grep -q "No tests executed" phpunit-output.txt; then echo "::error::PHPUnit executed no tests"; exit 1; fi
 
   trunk:
     name: WordPress trunk / PHP 8.5
@@ -99,4 +102,7 @@ jobs:
         run: bash phpunit/install.sh wordpress_test root root 127.0.0.1:3306 trunk
 
       - name: Run PHPUnit
-        run: composer phpunit
+        run: |
+          set -o pipefail
+          composer phpunit | tee phpunit-output.txt
+          if grep -q "No tests executed" phpunit-output.txt; then echo "::error::PHPUnit executed no tests"; exit 1; fi
