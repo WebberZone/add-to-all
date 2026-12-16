@@ -106,7 +106,7 @@ WebberZone Snippetz is one of the many plugins developed by WebberZone. Check ou
 
 * Settings reset confirmations now use accessible dialogs.
 
-**Fixed**
+**Security**
 
 * The snippet shortcode and block no longer render a password-protected snippet for visitors who cannot edit it.
 
