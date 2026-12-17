@@ -2,7 +2,7 @@
 Tags: code, snippets, html, css, javascript
 Contributors: Ajay, webberzone
 Donate link: https://webberzone.com/go/donate-wz
-Stable tag: 2.4.5
+Stable tag: 2.4.6
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -102,17 +102,16 @@ WebberZone Snippetz is one of the many plugins developed by WebberZone. Check ou
 
 = 2.4.7 =
 
-**Security**
-
-* Password-protected snippets are not rendered to visitors who cannot edit them.
-
 **Changed**
 
 * Settings reset confirmations now use accessible dialogs.
 
-**Fixed**
+= 2.4.6 =
 
-* The snippet shortcode and block no longer render a password-protected snippet for visitors who cannot edit it.
+**Security**
+
+* Password-protected snippets are not rendered to visitors who cannot edit them.
+
 
 = 2.4.5 =
 
