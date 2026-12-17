@@ -1,21 +1,96 @@
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: en_US\n"
+"Language-Team: WebberZone\n"
+"Last-Translator: Ajay D'Souza\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-17T11:52:10+00:00\n"
+"POT-Creation-Date: 2024-12-31 21:05+0000\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: Add to All\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Ajay D'Souza\n"
-"Language-Team: WebberZone\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-12-31 21:05+0000\n"
-"PO-Revision-Date: \n"
-"Language: en_US\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Poedit-KeywordsList: __;_e;__ngettext:1,2;_n:1,2;__ngettext_noop:1,2;_n_noop:1,2;_c,_nc:4c,1,2;_x:1,2c;_nx:4c,1,2;_nx_noop:4c,1,2;_ex:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;translate_nooped_plural\n"
-"X-Poedit-Basepath: ..\n"
 "X-Generator: Poedit 3.4.2\n"
-"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-KeywordsList: __;_e;__ngettext:1,2;_n:1,2;__ngettext_noop:1,2;_n_noop:1,2;_c,_nc:4c,1,2;_x:1,2c;_nx:4c,1,2;_nx_noop:4c,1,2;_ex:1,2c;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;translate_nooped_plural\n"
 "X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+
+#. Plugin Name of the plugin
+#: add-to-all.php:16
+msgid "WebberZone Snippetz - Header, Body and Footer manager"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: add-to-all.php:18
+msgid "https://webberzone.com/plugins/add-to-all/"
+msgstr ""
+
+#. Description of the plugin
+#: add-to-all.php:19
+msgid "A simple yet powerful plugin that allows you to insert any code snippet or script into WordPress."
+msgstr ""
+
+#. Author of the plugin
+#: add-to-all.php:20
+msgid "Ajay D'Souza"
+msgstr ""
+
+#. Author URI of the plugin
+#: add-to-all.php:21
+msgid "https://webberzone.com/"
+msgstr ""
+
+#: includes/admin/class-admin.php:82
+#: includes/admin/class-settings.php:174
+#: includes/admin/class-settings.php:1001
+msgid "Settings"
+msgstr ""
+
+#: includes/admin/class-admin.php:91
+#: includes/admin/class-tools-page.php:51
+msgid "Tools"
+msgstr ""
+
+#: includes/admin/class-admin.php:100
+msgid "WebberZone Plugins"
+msgstr ""
+
+#: includes/admin/class-admin.php:112
+msgid "Snippets"
+msgstr ""
+
+#: includes/admin/class-admin.php:137
+msgid "WebberZone Snippetz quick links"
+msgstr ""
+
+#: includes/admin/class-admin.php:138
+msgid "WebberZone Snippetz admin shortcuts"
+msgstr ""
+
+#: includes/admin/class-admin.php:139
+#: includes/snippets/class-metabox.php:70
+#: includes/snippets/class-snippets.php:163
+#: includes/frontend/blocks/build/snippetz/index.js:1
+#: includes/frontend/blocks/src/snippetz/edit.js:60
+#: includes/frontend/blocks/src/snippetz/edit.js:92
+msgid "WebberZone Snippetz"
+msgstr ""
+
+#: includes/admin/class-admin.php:140
+msgid "Add custom code snippets to your site with ease."
+msgstr ""
+
+#: includes/admin/class-admin.php:141
+msgid "Manage snippets, configure settings, and enhance your WordPress site."
+msgstr ""
+
+#: includes/admin/class-settings.php:133
+#: includes/admin/class-settings.php:173
+#: includes/admin/class-settings.php:182
+msgid "WebberZone Snippetz Settings"
+msgstr ""
 
 #: includes/admin/class-settings.php:134
 msgid "Settings have been reset to their default values. Reload this page to view the updated settings."
@@ -30,6 +105,7 @@ msgid "Save Changes"
 msgstr ""
 
 #: includes/admin/class-settings.php:137
+#: includes/admin/class-settings.php:140
 msgid "Reset all settings"
 msgstr ""
 
@@ -38,521 +114,726 @@ msgid "Do you really want to reset all these settings to their default values?"
 msgstr ""
 
 #: includes/admin/class-settings.php:139
+msgid "Reset settings?"
+msgstr ""
+
+#: includes/admin/class-settings.php:142
 msgid "Modified from default setting"
 msgstr ""
 
-#: includes/admin/class-settings.php:133
-#: includes/admin/class-settings.php:170
-#: includes/admin/class-settings.php:179
-msgid "WebberZone Snippetz Settings"
+#: includes/admin/class-settings.php:143
+msgid "Setting modified from its default value"
 msgstr ""
 
-#: includes/admin/class-admin.php:82
-#: includes/admin/class-settings.php:171
-#: includes/admin/class-settings.php:998
-msgid "Settings"
+#: includes/admin/class-settings.php:144
+msgid "Default"
 msgstr ""
 
-#: includes/admin/class-admin.php:139
-#: includes/snippets/class-metabox.php:70
-#: includes/snippets/class-snippets.php:163
-#: includes/frontend/blocks/build/snippetz/index.js:1
-#: includes/frontend/blocks/src/snippetz/edit.js:60
-#: includes/frontend/blocks/src/snippetz/edit.js:92
-msgid "WebberZone Snippetz"
+#: includes/admin/class-settings.php:145
+msgid "None"
 msgstr ""
 
-#: includes/admin/class-settings.php:197
-#: includes/admin/class-settings.php:1066
-msgid "General"
+#: includes/admin/class-settings.php:146
+msgid "Move item up"
 msgstr ""
 
-#: includes/admin/class-settings.php:198
-#: includes/admin/class-settings.php:1073
-msgid "Third Party"
+#: includes/admin/class-settings.php:147
+msgid "Move item down"
 msgstr ""
 
-#: includes/admin/class-settings.php:199
-#: includes/admin/class-settings.php:1086
-msgid "Header"
+#: includes/admin/class-settings.php:148
+msgid "Remove item"
+msgstr ""
+
+#: includes/admin/class-settings.php:183
+#: includes/snippets/class-snippets.php:129
+msgid "Snippetz"
 msgstr ""
 
 #: includes/admin/class-settings.php:200
-#: includes/admin/class-settings.php:1094
-msgid "Body"
+#: includes/admin/class-settings.php:1069
+msgid "General"
 msgstr ""
 
 #: includes/admin/class-settings.php:201
-#: includes/admin/class-settings.php:1102
-msgid "Footer"
+#: includes/admin/class-settings.php:1076
+msgid "Third Party"
 msgstr ""
 
 #: includes/admin/class-settings.php:202
-#: includes/admin/class-settings.php:1110
+#: includes/admin/class-settings.php:1089
+msgid "Header"
+msgstr ""
+
+#: includes/admin/class-settings.php:203
+#: includes/admin/class-settings.php:1097
+msgid "Body"
+msgstr ""
+
+#: includes/admin/class-settings.php:204
+#: includes/admin/class-settings.php:1105
+msgid "Footer"
+msgstr ""
+
+#: includes/admin/class-settings.php:205
+#: includes/admin/class-settings.php:1113
 msgid "Feed"
 msgstr ""
 
-#: includes/admin/class-settings.php:384
+#: includes/admin/class-settings.php:387
 msgid "Enable Snippets Manager"
 msgstr ""
 
-#: includes/admin/class-settings.php:385
+#: includes/admin/class-settings.php:388
 msgid "Disabling this will turn off the Snippets manager and any of the associated functionality. This will not delete any snippets data that was created before this was turned off."
 msgstr ""
 
-#: includes/admin/class-settings.php:405
+#: includes/admin/class-settings.php:394
+msgid "Enable external CSS/JS files"
+msgstr ""
+
+#: includes/admin/class-settings.php:395
+msgid "Save CSS and JS snippets as external minified files instead of inline output. Improves page load performance."
+msgstr ""
+
+#: includes/admin/class-settings.php:401
+msgid "Enable file combination"
+msgstr ""
+
+#: includes/admin/class-settings.php:402
+msgid "Combine all CSS/JS snippets into single files. Note: Conditions are ignored for combined files."
+msgstr ""
+
+#: includes/admin/class-settings.php:408
 msgid "Snippet content priority"
 msgstr ""
 
-#: includes/admin/class-settings.php:406
+#: includes/admin/class-settings.php:409
 msgid "Priority of the snippet content. Lower number means all snippets are added earlier relative to other content. Number below 10 is not recommended. At the next level, priority of each snippet is independently set from the Edit Snippets screen."
 msgstr ""
 
-#: includes/admin/class-settings.php:435
+#: includes/admin/class-settings.php:438
 msgid "StatCounter"
 msgstr ""
 
-#: includes/admin/class-settings.php:441
+#: includes/admin/class-settings.php:444
 msgid "Project ID"
 msgstr ""
 
-#: includes/admin/class-settings.php:442
+#: includes/admin/class-settings.php:445
 msgid "This is the value of sc_project in your StatCounter code."
 msgstr ""
 
-#: includes/admin/class-settings.php:448
+#: includes/admin/class-settings.php:451
 msgid "Security ID"
 msgstr ""
 
-#: includes/admin/class-settings.php:449
+#: includes/admin/class-settings.php:452
 msgid "This is the value of sc_security in your StatCounter code."
 msgstr ""
 
-#: includes/admin/class-settings.php:455
+#: includes/admin/class-settings.php:458
 msgid "Google Analytics"
 msgstr ""
 
-#: includes/admin/class-settings.php:461
+#: includes/admin/class-settings.php:464
 msgid "Tracking ID"
 msgstr ""
 
 #. translators: 1: Google Tag ID link.
-#: includes/admin/class-settings.php:463
+#: includes/admin/class-settings.php:466
 #, php-format
 msgid "Find your %s"
 msgstr ""
 
-#. translators: 1: Google Tag ID link.
-#: includes/admin/class-settings.php:463
+#: includes/admin/class-settings.php:466
 msgid "Google Tag ID"
 msgstr ""
 
-#: includes/admin/class-settings.php:469
+#: includes/admin/class-settings.php:472
 msgid "Site verification"
 msgstr ""
 
-#: includes/admin/class-settings.php:475
+#: includes/admin/class-settings.php:478
 msgid "Google"
 msgstr ""
 
 #. translators: 1: Google verification details page.
 #. translators: 1: Bing verification details page.
-#: includes/admin/class-settings.php:477
-#: includes/admin/class-settings.php:485
+#: includes/admin/class-settings.php:480
+#: includes/admin/class-settings.php:488
 #, php-format
 msgid "Value of the content portion of the HTML tag method on the %s"
 msgstr ""
 
-#. translators: 1: Google verification details page.
-#. translators: 1: Bing verification details page.
-#: includes/admin/class-settings.php:477
-#: includes/admin/class-settings.php:485
+#: includes/admin/class-settings.php:480
+#: includes/admin/class-settings.php:488
 msgid "verification details page"
 msgstr ""
 
-#: includes/admin/class-settings.php:483
+#: includes/admin/class-settings.php:486
 msgid "Bing"
 msgstr ""
 
-#: includes/admin/class-settings.php:491
+#: includes/admin/class-settings.php:494
 msgid "Meta"
 msgstr ""
 
 #. translators: 1: Meta tag details page.
-#: includes/admin/class-settings.php:493
+#: includes/admin/class-settings.php:496
 #, php-format
 msgid "Value of the content portion of the Meta tag method. Read how to verify your domain in the %s"
 msgstr ""
 
-#. translators: 1: Meta tag details page.
-#: includes/admin/class-settings.php:493
+#: includes/admin/class-settings.php:496
 msgid "Meta Business Help Centre"
 msgstr ""
 
-#: includes/admin/class-settings.php:499
+#: includes/admin/class-settings.php:502
 msgid "Pinterest"
 msgstr ""
 
 #. translators: 1: Pinterest meta tag details page.
-#: includes/admin/class-settings.php:501
+#: includes/admin/class-settings.php:504
 #, php-format
 msgid "Read how to get the Meta Tag from the %s"
 msgstr ""
 
-#. translators: 1: Pinterest meta tag details page.
-#: includes/admin/class-settings.php:501
+#: includes/admin/class-settings.php:504
 msgid "Pinterest help page"
 msgstr ""
 
-#: includes/admin/class-settings.php:530
+#: includes/admin/class-settings.php:533
 msgid "Custom CSS"
 msgstr ""
 
-#: includes/admin/class-settings.php:531
+#: includes/admin/class-settings.php:534
 msgid "Add the CSS code without the <style></style> tags."
 msgstr ""
 
-#: includes/admin/class-settings.php:538
+#: includes/admin/class-settings.php:541
 msgid "HTML to add to the header"
 msgstr ""
 
 #. translators: 1: Code.
-#: includes/admin/class-settings.php:540
-#: includes/admin/class-settings.php:787
+#: includes/admin/class-settings.php:543
+#: includes/admin/class-settings.php:790
 #, php-format
 msgid "The code entered here is added to %1$s. Please ensure that you enter valid HTML or JavaScript."
 msgstr ""
 
-#: includes/admin/class-settings.php:570
+#: includes/admin/class-settings.php:573
 msgid "Opening Body Tag"
 msgstr ""
 
-#: includes/admin/class-settings.php:576
+#: includes/admin/class-settings.php:579
 msgid "HTML to add to wp_body_open()"
 msgstr ""
 
-#: includes/admin/class-settings.php:577
+#: includes/admin/class-settings.php:580
 msgid "wp_body_open() is called after the opening body tag. Please ensure that you enter valid HTML or JavaScript. This might not work if your theme does not include the tag."
 msgstr ""
 
-#: includes/admin/class-settings.php:584
+#: includes/admin/class-settings.php:587
 msgid "Content settings"
 msgstr ""
 
-#: includes/admin/class-settings.php:590
+#: includes/admin/class-settings.php:593
 msgid "Content filter priority"
 msgstr ""
 
-#: includes/admin/class-settings.php:591
+#: includes/admin/class-settings.php:594
 msgid "A higher number will cause the WebberZone Snippetz output to be processed after other filters. Number below 10 is not recommended."
 msgstr ""
 
-#: includes/admin/class-settings.php:597
+#: includes/admin/class-settings.php:600
 msgid "Exclude display on these post IDs"
 msgstr ""
 
-#: includes/admin/class-settings.php:598
+#: includes/admin/class-settings.php:601
 msgid "Comma-separated list of post or page IDs to exclude displaying the above content. e.g. 188,320,500"
 msgstr ""
 
-#: includes/admin/class-settings.php:604
+#: includes/admin/class-settings.php:607
 msgid "Process shortcodes in content"
 msgstr ""
 
-#: includes/admin/class-settings.php:605
-#: includes/admin/class-settings.php:850
+#: includes/admin/class-settings.php:608
+#: includes/admin/class-settings.php:853
 msgid "Check this box to execute any shortcodes that you enter in the options below."
 msgstr ""
 
-#: includes/admin/class-settings.php:611
+#: includes/admin/class-settings.php:614
 msgid "Home and other views"
 msgstr ""
 
-#: includes/admin/class-settings.php:612
+#: includes/admin/class-settings.php:615
 msgid "Displays when viewing single posts, home, category, tag and other archives."
 msgstr ""
 
-#: includes/admin/class-settings.php:617
-#: includes/admin/class-settings.php:653
-#: includes/admin/class-settings.php:689
-#: includes/admin/class-settings.php:725
-#: includes/admin/class-settings.php:856
+#: includes/admin/class-settings.php:620
+#: includes/admin/class-settings.php:656
+#: includes/admin/class-settings.php:692
+#: includes/admin/class-settings.php:728
+#: includes/admin/class-settings.php:859
 msgid "Add HTML before content?"
 msgstr ""
 
-#: includes/admin/class-settings.php:618
-#: includes/admin/class-settings.php:633
-#: includes/admin/class-settings.php:654
-#: includes/admin/class-settings.php:669
-#: includes/admin/class-settings.php:690
-#: includes/admin/class-settings.php:705
-#: includes/admin/class-settings.php:857
-#: includes/admin/class-settings.php:872
+#: includes/admin/class-settings.php:621
+#: includes/admin/class-settings.php:636
+#: includes/admin/class-settings.php:657
+#: includes/admin/class-settings.php:672
+#: includes/admin/class-settings.php:693
+#: includes/admin/class-settings.php:708
+#: includes/admin/class-settings.php:860
+#: includes/admin/class-settings.php:875
 msgid "Check this to add the HTML below before the content of your post."
 msgstr ""
 
-#: includes/admin/class-settings.php:624
-#: includes/admin/class-settings.php:660
-#: includes/admin/class-settings.php:696
-#: includes/admin/class-settings.php:732
-#: includes/admin/class-settings.php:863
+#: includes/admin/class-settings.php:627
+#: includes/admin/class-settings.php:663
+#: includes/admin/class-settings.php:699
+#: includes/admin/class-settings.php:735
+#: includes/admin/class-settings.php:866
 msgid "HTML to add before the content"
 msgstr ""
 
-#: includes/admin/class-settings.php:625
-#: includes/admin/class-settings.php:640
-#: includes/admin/class-settings.php:661
-#: includes/admin/class-settings.php:676
-#: includes/admin/class-settings.php:697
-#: includes/admin/class-settings.php:712
-#: includes/admin/class-settings.php:733
-#: includes/admin/class-settings.php:748
-#: includes/admin/class-settings.php:864
-#: includes/admin/class-settings.php:879
+#: includes/admin/class-settings.php:628
+#: includes/admin/class-settings.php:643
+#: includes/admin/class-settings.php:664
+#: includes/admin/class-settings.php:679
+#: includes/admin/class-settings.php:700
+#: includes/admin/class-settings.php:715
+#: includes/admin/class-settings.php:736
+#: includes/admin/class-settings.php:751
+#: includes/admin/class-settings.php:867
+#: includes/admin/class-settings.php:882
 msgid "Enter valid HTML or JavaScript (wrapped in script tags). No PHP allowed."
 msgstr ""
 
-#: includes/admin/class-settings.php:632
-#: includes/admin/class-settings.php:668
-#: includes/admin/class-settings.php:704
-#: includes/admin/class-settings.php:740
-#: includes/admin/class-settings.php:871
+#: includes/admin/class-settings.php:635
+#: includes/admin/class-settings.php:671
+#: includes/admin/class-settings.php:707
+#: includes/admin/class-settings.php:743
+#: includes/admin/class-settings.php:874
 msgid "Add HTML after content?"
 msgstr ""
 
-#: includes/admin/class-settings.php:639
-#: includes/admin/class-settings.php:675
-#: includes/admin/class-settings.php:711
-#: includes/admin/class-settings.php:747
-#: includes/admin/class-settings.php:878
+#: includes/admin/class-settings.php:642
+#: includes/admin/class-settings.php:678
+#: includes/admin/class-settings.php:714
+#: includes/admin/class-settings.php:750
+#: includes/admin/class-settings.php:881
 msgid "HTML to add after the content"
 msgstr ""
 
-#: includes/admin/class-settings.php:647
+#: includes/admin/class-settings.php:650
 msgid "Single posts views"
 msgstr ""
 
-#: includes/admin/class-settings.php:648
+#: includes/admin/class-settings.php:651
 msgid "Displays when viewing single views including posts, pages, custom-post-types."
 msgstr ""
 
-#: includes/admin/class-settings.php:683
+#: includes/admin/class-settings.php:686
 msgid "Post only views"
 msgstr ""
 
-#: includes/admin/class-settings.php:684
+#: includes/admin/class-settings.php:687
 msgid "Displays only on posts"
 msgstr ""
 
-#: includes/admin/class-settings.php:719
+#: includes/admin/class-settings.php:722
 msgid "Page only views"
 msgstr ""
 
-#: includes/admin/class-settings.php:720
+#: includes/admin/class-settings.php:723
 msgid "Displays only on pages"
 msgstr ""
 
-#: includes/admin/class-settings.php:726
-#: includes/admin/class-settings.php:741
+#: includes/admin/class-settings.php:729
+#: includes/admin/class-settings.php:744
 msgid "Check this to add the HTML below before the content of your page."
 msgstr ""
 
-#: includes/admin/class-settings.php:778
+#: includes/admin/class-settings.php:781
 msgid "Process shortcodes in footer"
 msgstr ""
 
-#: includes/admin/class-settings.php:779
+#: includes/admin/class-settings.php:782
 msgid "Check this box to execute any shortcodes that you enter in the option below."
 msgstr ""
 
-#: includes/admin/class-settings.php:785
+#: includes/admin/class-settings.php:788
 msgid "HTML to add to the footer"
 msgstr ""
 
-#: includes/admin/class-settings.php:817
+#: includes/admin/class-settings.php:820
 msgid "Add copyright notice?"
 msgstr ""
 
-#: includes/admin/class-settings.php:818
+#: includes/admin/class-settings.php:821
 msgid "Check this to add the below copyright notice to your feed."
 msgstr ""
 
-#: includes/admin/class-settings.php:824
+#: includes/admin/class-settings.php:827
 msgid "Coyright text"
 msgstr ""
 
 #. translators: No strings here.
-#: includes/admin/class-settings.php:826
+#: includes/admin/class-settings.php:829
 #, php-format
 msgid "Enter valid HTML only. This copyright notice is added as the last item of your feed. You can also use %year% for the year or %first_year% for the year of the first post,"
 msgstr ""
 
-#: includes/admin/class-settings.php:833
+#: includes/admin/class-settings.php:836
 msgid "Add post title?"
 msgstr ""
 
-#: includes/admin/class-settings.php:834
+#: includes/admin/class-settings.php:837
 msgid "Add a link to the title of the post in the feed."
 msgstr ""
 
-#: includes/admin/class-settings.php:840
+#: includes/admin/class-settings.php:843
 msgid "Title text"
 msgstr ""
 
 #. translators: No strings here.
-#: includes/admin/class-settings.php:842
+#: includes/admin/class-settings.php:845
 #, php-format
 msgid "The above text will be added to the feed. You can use %title% to add a link to the post, %date% and %time% to display the date and time of the post respectively."
 msgstr ""
 
-#: includes/admin/class-settings.php:849
+#: includes/admin/class-settings.php:852
 msgid "Process shortcodes in feed"
 msgstr ""
 
-#: includes/admin/class-settings.php:886
+#: includes/admin/class-settings.php:889
 msgid "Add a link to \"WebberZone Snippetz\" plugin page"
 msgstr ""
 
-#: includes/admin/class-settings.php:912
+#: includes/admin/class-settings.php:915
 msgid "Use of this feed is for personal non-commercial use only. If you are not reading this article in your feed reader, then the site is guilty of copyright infringement. Please contact me at "
 msgstr ""
 
-#: includes/admin/class-settings.php:1017
+#: includes/admin/class-settings.php:1020
 #: includes/admin/sidebar.php:28
 msgid "Support"
 msgstr ""
 
-#: includes/admin/class-settings.php:1018
+#: includes/admin/class-settings.php:1021
 msgid "Donate"
 msgstr ""
 
-#: includes/admin/class-settings.php:1019
+#: includes/admin/class-settings.php:1022
 msgid "Contribute"
 msgstr ""
 
 #. translators: 1: Plugin support site link.
-#: includes/admin/class-settings.php:1036
+#: includes/admin/class-settings.php:1039
 #, php-format
 msgid "For more information or how to get support visit the <a href=\"%s\">support site</a>."
 msgstr ""
 
 #. translators: 1: WordPress.org support forums link.
-#: includes/admin/class-settings.php:1038
+#: includes/admin/class-settings.php:1041
 #, php-format
 msgid "Support queries should be posted in the <a href=\"%s\">WordPress.org support forums</a>."
 msgstr ""
 
 #. translators: 1: Github issues link, 2: Github plugin page link.
-#: includes/admin/class-settings.php:1041
+#: includes/admin/class-settings.php:1044
 #, php-format
 msgid "<a href=\"%1$s\">Post an issue</a> on <a href=\"%2$s\">GitHub</a> (bug reports only)."
 msgstr ""
 
-#: includes/admin/class-settings.php:1068
+#: includes/admin/class-settings.php:1071
 msgid "This screen provides general settings. Enable/disable the Snippets Manager and set the global priority of snippets."
 msgstr ""
 
-#: includes/admin/class-settings.php:1069
-#: includes/admin/class-settings.php:1082
-#: includes/admin/class-settings.php:1090
-#: includes/admin/class-settings.php:1098
-#: includes/admin/class-settings.php:1106
-#: includes/admin/class-settings.php:1114
+#: includes/admin/class-settings.php:1072
+#: includes/admin/class-settings.php:1085
+#: includes/admin/class-settings.php:1093
+#: includes/admin/class-settings.php:1101
+#: includes/admin/class-settings.php:1109
+#: includes/admin/class-settings.php:1117
 msgid "You must click the Save Changes button at the bottom of the screen for new settings to take effect."
 msgstr ""
 
-#: includes/admin/class-settings.php:1075
+#: includes/admin/class-settings.php:1078
 msgid "This screen provides the settings for configuring the integration with third party scripts."
 msgstr ""
 
 #. translators: 1: Google Analystics help article.
-#: includes/admin/class-settings.php:1078
+#: includes/admin/class-settings.php:1081
 #, php-format
 msgid "Google Analytics tracking can be found by visiting this %s"
 msgstr ""
 
-#: includes/admin/class-settings.php:1079
+#: includes/admin/class-settings.php:1082
 msgid "article"
 msgstr ""
 
-#: includes/admin/class-settings.php:1088
+#: includes/admin/class-settings.php:1091
 msgid "This screen allows you to control what content is added to the header of your site."
 msgstr ""
 
-#: includes/admin/class-settings.php:1089
+#: includes/admin/class-settings.php:1092
 msgid "You can add custom CSS or HTML code. Useful for adding meta tags for site verification, etc."
 msgstr ""
 
-#: includes/admin/class-settings.php:1096
+#: includes/admin/class-settings.php:1099
 msgid "This screen allows you to control what content is added to the content of posts, pages and custom post types."
 msgstr ""
 
-#: includes/admin/class-settings.php:1097
+#: includes/admin/class-settings.php:1100
 msgid "You can set the priority of the filter and choose if you want this to be displayed on either all content (including archives) or just single posts/pages."
 msgstr ""
 
-#: includes/admin/class-settings.php:1104
+#: includes/admin/class-settings.php:1107
 msgid "This screen allows you to control what content is added to the footer of your site."
 msgstr ""
 
-#: includes/admin/class-settings.php:1105
+#: includes/admin/class-settings.php:1108
 msgid "You can add custom HTML code. Useful for adding tracking code for analytics, etc."
 msgstr ""
 
-#: includes/admin/class-settings.php:1112
+#: includes/admin/class-settings.php:1115
 msgid "This screen allows you to control what content is added to the feed of your site."
 msgstr ""
 
-#: includes/admin/class-settings.php:1113
+#: includes/admin/class-settings.php:1116
 msgid "You can add copyright text, a link to the title and date of the post, and HTML before and after the content"
 msgstr ""
 
 #. translators: 1: Opening anchor tag with Plugin page link, 2: Closing anchor tag, 3: Opening anchor tag with review link.
-#: includes/admin/class-settings.php:1132
+#: includes/admin/class-settings.php:1135
 #, php-format
 msgid "Thank you for using %1$sWebberZone Snippetz%2$s! Please %3$srate us%2$s on %3$sWordPress.org%2$s"
 msgstr ""
 
-#: includes/class-main.php:420
-msgid "Feed enhanced by "
-msgstr ""
-
-#: includes/frontend/blocks/build/snippetz/index.js:1
-#: includes/frontend/blocks/src/snippetz/components/SnippetSelector.js:17
-#: includes/frontend/blocks/src/snippetz/edit.js:86
-msgid "(No title)"
-msgstr ""
-
-#: includes/frontend/blocks/build/snippetz/index.js:1
-#: includes/frontend/blocks/src/snippetz/components/SnippetSelector.js:78
-msgid "Choose Snippet"
-msgstr ""
-
-#: includes/frontend/blocks/build/snippetz/index.js:1
-#: includes/frontend/blocks/src/snippetz/edit.js:61
-msgid "Select a snippet from the block settings sidebar."
-msgstr ""
-
-#: includes/frontend/blocks/build/snippetz/index.js:1
-#: includes/frontend/blocks/src/snippetz/edit.js:80
-msgid "Loading..."
-msgstr ""
-
-#. translators: 1: Snippet type, 2: Snippet title
-#: includes/frontend/blocks/build/snippetz/index.js:2
-#: includes/frontend/blocks/src/snippetz/edit.js:95
-#, javascript-format,js-format
-msgid "This is a placeholder for a %1$s snippet with the title: %2$s"
-msgstr ""
-
-#: includes/frontend/blocks/build/snippetz/index.js:1
-#: includes/frontend/blocks/src/snippetz/edit.js:120
-msgid "Snippet Settings"
-msgstr ""
-
-#: includes/admin/class-settings.php:1278
+#: includes/admin/class-settings.php:1281
 msgctxt "tag delimiter"
 msgid ","
+msgstr ""
+
+#: includes/admin/class-tools-page.php:54
+msgid "Snippetz Tools"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:59
+#: includes/admin/class-tools-page.php:94
+msgid "WebberZone Snippetz Tools"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:78
+msgid "Settings have been imported successfully"
+msgstr ""
+
+#. translators: %d: number of snippet files regenerated.
+#: includes/admin/class-tools-page.php:85
+#, php-format
+msgid "Regenerated assets and %d snippet file."
+msgid_plural "Regenerated assets and %d snippet files."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-tools-page.php:111
+msgid "System Information"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:113
+msgid "Plugin Version:"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:114
+msgid "WordPress Version:"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:115
+msgid "PHP Version:"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:116
+msgid "Snippets Enabled:"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:117
+msgid "Yes"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:117
+msgid "No"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:123
+msgid "Combined File Stats"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:128
+msgid "CSS File"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:132
+msgid "JS File"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:144
+msgid "URL:"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:145
+msgid "Path:"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:146
+msgid "Size:"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:147
+msgid "Last Modified:"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:150
+msgid "File does not exist."
+msgstr ""
+
+#: includes/admin/class-tools-page.php:160
+msgid "Clear Generated Assets"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:166
+msgid "Clear generated assets"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:169
+msgid "Clear the WebberZone Snippetz cache. This will clear all cached CSS and JS files."
+msgstr ""
+
+#: includes/admin/class-tools-page.php:176
+#: includes/admin/class-tools-page.php:182
+msgid "Regenerate Assets"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:185
+msgid "Regenerate combined CSS and JS files. This is useful when you have made changes to your snippets and want to force the browser to load the updated files."
+msgstr ""
+
+#: includes/admin/class-tools-page.php:192
+msgid "Export/Import Settings"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:196
+msgid "Export the plugin settings for this site as a .json file. This allows you to easily import the configuration into another site."
+msgstr ""
+
+#: includes/admin/class-tools-page.php:200
+msgid "Export Settings"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:207
+msgid "Import the plugin settings from a .json file. This file can be obtained by exporting the settings on another site using the form above."
+msgstr ""
+
+#: includes/admin/class-tools-page.php:213
+msgid "Import Settings"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:254
+msgid "You do not have sufficient permissions to access this page."
+msgstr ""
+
+#: includes/admin/class-tools-page.php:317
+msgid "Nonce verification failed"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:321
+#: includes/admin/class-tools-page.php:378
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#: includes/admin/class-tools-page.php:330
+msgid "Please upload a valid .json file"
+msgstr ""
+
+#: includes/admin/class-tools-page.php:336
+msgid "Please upload a file to import"
+msgstr ""
+
+#: includes/admin/sidebar.php:10
+msgid "Support WebberZone Snippetz"
+msgstr ""
+
+#: includes/admin/sidebar.php:13
+msgid "Quick links"
+msgstr ""
+
+#: includes/admin/sidebar.php:19
+msgid "Snippetz plugin homepage"
+msgstr ""
+
+#: includes/admin/sidebar.php:22
+msgid "Documentation"
+msgstr ""
+
+#: includes/admin/sidebar.php:25
+msgid "FAQ"
+msgstr ""
+
+#: includes/admin/sidebar.php:31
+msgid "Reviews"
+msgstr ""
+
+#: includes/admin/sidebar.php:34
+msgid "Github repository"
+msgstr ""
+
+#: includes/admin/sidebar.php:37
+msgid "Ajay's blog"
+msgstr ""
+
+#: includes/admin/sidebar.php:45
+msgid "WebberZone plugins"
+msgstr ""
+
+#: includes/admin/sidebar.php:50
+msgid "Contextual Related Posts"
+msgstr ""
+
+#: includes/admin/sidebar.php:51
+msgid "Top 10"
+msgstr ""
+
+#: includes/admin/sidebar.php:52
+msgid "Knowledge Base"
+msgstr ""
+
+#: includes/admin/sidebar.php:53
+msgid "Better Search"
+msgstr ""
+
+#: includes/admin/sidebar.php:54
+msgid "Followed Posts"
+msgstr ""
+
+#: includes/admin/sidebar.php:55
+msgid "Link Warnings"
+msgstr ""
+
+#: includes/admin/sidebar.php:56
+msgid "Popular Authors"
+msgstr ""
+
+#: includes/admin/sidebar.php:57
+msgid "Auto Close"
+msgstr ""
+
+#: includes/admin/sidebar.php:66
+msgid "Follow us"
+msgstr ""
+
+#: includes/class-main.php:420
+msgid "Feed enhanced by "
 msgstr ""
 
 #: includes/snippets/class-admin-columns.php:57
@@ -567,8 +848,28 @@ msgstr ""
 msgid "Shortcode"
 msgstr ""
 
+#: includes/snippets/class-admin-columns.php:70
+msgid "External File"
+msgstr ""
+
 #: includes/snippets/class-admin-columns.php:140
 msgid "Copy to clipboard"
+msgstr ""
+
+#. translators: %s: Snippet type (CSS or JS).
+#: includes/snippets/class-admin-columns.php:158
+#, php-format
+msgid "View %s file"
+msgstr ""
+
+#. translators: 1: Snippet type (CSS or JS). 2: Snippet title.
+#: includes/snippets/class-admin-columns.php:163
+#, php-format
+msgid "View %1$s file for %2$s"
+msgstr ""
+
+#: includes/snippets/class-admin-columns.php:174
+msgid "File not generated"
 msgstr ""
 
 #: includes/snippets/class-admin-columns.php:251
@@ -586,6 +887,12 @@ msgstr ""
 
 #: includes/snippets/class-metabox.php:73
 msgid "Modified from default"
+msgstr ""
+
+#. translators: %s: Search term
+#: includes/snippets/class-metabox.php:75
+#, php-format
+msgid "No results found for \"%s\""
 msgstr ""
 
 #: includes/snippets/class-metabox.php:91
@@ -648,6 +955,10 @@ msgstr ""
 msgid "Step 2: Conditions"
 msgstr ""
 
+#: includes/snippets/class-metabox.php:145
+msgid "Set conditions to control where this snippet appears. Blank conditions are ignored. If all conditions are left blank the snippet will not be displayed. Use OR to show when any one condition matches, or AND to require all conditions to match."
+msgstr ""
+
 #: includes/snippets/class-metabox.php:150
 msgid "The logical relationship between each condition below"
 msgstr ""
@@ -708,6 +1019,28 @@ msgstr ""
 msgid "Used to specify the order in which the code snippets are added to the content. Lower numbers correspond with earlier addition, and functions with the same priority are added in the order in which they were added, typically by post ID."
 msgstr ""
 
+#: includes/snippets/class-metabox.php:261
+msgid "Snippet File Stats:"
+msgstr ""
+
+#. translators: %s: File URL
+#: includes/snippets/class-metabox.php:265
+#, php-format
+msgid "URL: %s"
+msgstr ""
+
+#. translators: %s: File size
+#: includes/snippets/class-metabox.php:268
+#, php-format
+msgid "Size: %s"
+msgstr ""
+
+#. translators: %s: Last Modified
+#: includes/snippets/class-metabox.php:271
+#, php-format
+msgid "Last Modified: %s"
+msgstr ""
+
 #: includes/snippets/class-snippets.php:127
 msgctxt "Post Type General Name"
 msgid "Snippetz"
@@ -716,11 +1049,6 @@ msgstr ""
 #: includes/snippets/class-snippets.php:128
 msgctxt "Post Type Singular Name"
 msgid "Snippet"
-msgstr ""
-
-#: includes/admin/class-settings.php:180
-#: includes/snippets/class-snippets.php:129
-msgid "Snippetz"
 msgstr ""
 
 #: includes/snippets/class-snippets.php:130
@@ -913,16 +1241,22 @@ msgstr ""
 msgid "Add Media"
 msgstr ""
 
+#: includes/snippets/class-snippets.php:376
+#: includes/snippets/class-snippets.php:411
+#: includes/snippets/class-snippets.php:424
+msgid "Insert Snippet"
+msgstr ""
+
+#: includes/snippets/class-snippets.php:404
+msgid "Choose a snippet"
+msgstr ""
+
+#: includes/snippets/class-snippets.php:406
+msgid "Select a snippet"
+msgstr ""
+
 #: includes/snippets/class-snippets.php:458
 msgid "Insert into editor"
-msgstr ""
-
-#: includes/snippets/js/admin-snippets.js:62
-msgid "Snippet is disabled"
-msgstr ""
-
-#: includes/snippets/js/admin-snippets.js:62
-msgid "Snippet is active"
 msgstr ""
 
 #. translators: 1: minutes
@@ -941,29 +1275,45 @@ msgid_plural "%s seconds"
 msgstr[0] ""
 msgstr[1] ""
 
-#. Plugin Name of the plugin
-#: add-to-all.php
-msgid "WebberZone Snippetz - Header, Body and Footer manager"
+#: includes/frontend/blocks/build/snippetz/index.js:1
+#: includes/frontend/blocks/src/snippetz/components/SnippetSelector.js:17
+#: includes/frontend/blocks/src/snippetz/edit.js:86
+msgid "(No title)"
 msgstr ""
 
-#. Plugin URI of the plugin
-#: add-to-all.php
-msgid "https://webberzone.com/plugins/add-to-all/"
+#: includes/frontend/blocks/build/snippetz/index.js:1
+#: includes/frontend/blocks/src/snippetz/components/SnippetSelector.js:78
+msgid "Choose Snippet"
 msgstr ""
 
-#. Description of the plugin
-#: add-to-all.php
-msgid "A simple yet powerful plugin that allows you to insert any code snippet or script into WordPress."
+#: includes/frontend/blocks/build/snippetz/index.js:1
+#: includes/frontend/blocks/src/snippetz/edit.js:120
+msgid "Snippet Settings"
 msgstr ""
 
-#. Author of the plugin
-#: add-to-all.php
-msgid "Ajay D'Souza"
+#: includes/frontend/blocks/build/snippetz/index.js:1
+#: includes/frontend/blocks/src/snippetz/edit.js:61
+msgid "Select a snippet from the block settings sidebar."
 msgstr ""
 
-#. Author URI of the plugin
-#: add-to-all.php
-msgid "https://webberzone.com/"
+#: includes/frontend/blocks/build/snippetz/index.js:1
+#: includes/frontend/blocks/src/snippetz/edit.js:80
+msgid "Loading..."
+msgstr ""
+
+#. translators: 1: Snippet type, 2: Snippet title
+#: includes/frontend/blocks/build/snippetz/index.js:2
+#: includes/frontend/blocks/src/snippetz/edit.js:95
+#, javascript-format,js-format
+msgid "This is a placeholder for a %1$s snippet with the title: %2$s"
+msgstr ""
+
+#: includes/snippets/js/admin-snippets.js:62
+msgid "Snippet is disabled"
+msgstr ""
+
+#: includes/snippets/js/admin-snippets.js:62
+msgid "Snippet is active"
 msgstr ""
 
 #: includes/frontend/blocks/build/snippetz/block.json
@@ -1006,354 +1356,4 @@ msgstr ""
 #: includes/frontend/blocks/src/snippetz/block.json
 msgctxt "block keyword"
 msgid "javascript"
-msgstr ""
-
-#: includes/admin/class-admin.php:91
-#: includes/admin/class-tools-page.php:51
-msgid "Tools"
-msgstr ""
-
-#: includes/admin/class-admin.php:100
-msgid "WebberZone Plugins"
-msgstr ""
-
-#: includes/admin/class-admin.php:112
-msgid "Snippets"
-msgstr ""
-
-#: includes/admin/class-admin.php:137
-msgid "WebberZone Snippetz quick links"
-msgstr ""
-
-#: includes/admin/class-admin.php:138
-msgid "WebberZone Snippetz admin shortcuts"
-msgstr ""
-
-#: includes/admin/class-admin.php:140
-msgid "Add custom code snippets to your site with ease."
-msgstr ""
-
-#: includes/admin/class-admin.php:141
-msgid "Manage snippets, configure settings, and enhance your WordPress site."
-msgstr ""
-
-#: includes/admin/class-settings.php:391
-msgid "Enable external CSS/JS files"
-msgstr ""
-
-#: includes/admin/class-settings.php:392
-msgid "Save CSS and JS snippets as external minified files instead of inline output. Improves page load performance."
-msgstr ""
-
-#: includes/admin/class-settings.php:398
-msgid "Enable file combination"
-msgstr ""
-
-#: includes/admin/class-settings.php:399
-msgid "Combine all CSS/JS snippets into single files. Note: Conditions are ignored for combined files."
-msgstr ""
-
-#: includes/admin/class-tools-page.php:54
-msgid "Snippetz Tools"
-msgstr ""
-
-#: includes/admin/class-tools-page.php:59
-#: includes/admin/class-tools-page.php:94
-msgid "WebberZone Snippetz Tools"
-msgstr ""
-
-#: includes/admin/class-tools-page.php:78
-msgid "Settings have been imported successfully"
-msgstr ""
-
-#. translators: %d: number of snippet files regenerated.
-#: includes/admin/class-tools-page.php:85
-#, php-format
-msgid "Regenerated assets and %d snippet file."
-msgid_plural "Regenerated assets and %d snippet files."
-msgstr[0] ""
-msgstr[1] ""
-
-#: includes/admin/class-tools-page.php:111
-msgid "System Information"
-msgstr ""
-
-#: includes/admin/class-tools-page.php:113
-msgid "Plugin Version:"
-msgstr ""
-
-#: includes/admin/class-tools-page.php:114
-msgid "WordPress Version:"
-msgstr ""
-
-#: includes/admin/class-tools-page.php:115
-msgid "PHP Version:"
-msgstr ""
-
-#: includes/admin/class-tools-page.php:116
-msgid "Snippets Enabled:"
-msgstr ""
-
-#: includes/admin/class-tools-page.php:117
-msgid "Yes"
-msgstr ""
-
-#: includes/admin/class-tools-page.php:117
-msgid "No"
-msgstr ""
-
-#: includes/admin/class-tools-page.php:123
-msgid "Combined File Stats"
-msgstr ""
-
-#: includes/admin/class-tools-page.php:128
-msgid "CSS File"
-msgstr ""
-
-#: includes/admin/class-tools-page.php:132
-msgid "JS File"
-msgstr ""
-
-#: includes/admin/class-tools-page.php:144
-msgid "URL:"
-msgstr ""
-
-#: includes/admin/class-tools-page.php:145
-msgid "Path:"
-msgstr ""
-
-#: includes/admin/class-tools-page.php:146
-msgid "Size:"
-msgstr ""
-
-#: includes/admin/class-tools-page.php:147
-msgid "Last Modified:"
-msgstr ""
-
-#: includes/admin/class-tools-page.php:150
-msgid "File does not exist."
-msgstr ""
-
-#: includes/admin/class-tools-page.php:160
-msgid "Clear Generated Assets"
-msgstr ""
-
-#: includes/admin/class-tools-page.php:166
-msgid "Clear generated assets"
-msgstr ""
-
-#: includes/admin/class-tools-page.php:169
-msgid "Clear the WebberZone Snippetz cache. This will clear all cached CSS and JS files."
-msgstr ""
-
-#: includes/admin/class-tools-page.php:176
-#: includes/admin/class-tools-page.php:182
-msgid "Regenerate Assets"
-msgstr ""
-
-#: includes/admin/class-tools-page.php:185
-msgid "Regenerate combined CSS and JS files. This is useful when you have made changes to your snippets and want to force the browser to load the updated files."
-msgstr ""
-
-#: includes/admin/class-tools-page.php:192
-msgid "Export/Import Settings"
-msgstr ""
-
-#: includes/admin/class-tools-page.php:196
-msgid "Export the plugin settings for this site as a .json file. This allows you to easily import the configuration into another site."
-msgstr ""
-
-#: includes/admin/class-tools-page.php:200
-msgid "Export Settings"
-msgstr ""
-
-#: includes/admin/class-tools-page.php:207
-msgid "Import the plugin settings from a .json file. This file can be obtained by exporting the settings on another site using the form above."
-msgstr ""
-
-#: includes/admin/class-tools-page.php:213
-msgid "Import Settings"
-msgstr ""
-
-#: includes/admin/class-tools-page.php:254
-msgid "You do not have sufficient permissions to access this page."
-msgstr ""
-
-#: includes/admin/class-tools-page.php:317
-msgid "Nonce verification failed"
-msgstr ""
-
-#: includes/admin/class-tools-page.php:321
-#: includes/admin/class-tools-page.php:378
-msgid "You do not have permission to perform this action."
-msgstr ""
-
-#: includes/admin/class-tools-page.php:330
-msgid "Please upload a valid .json file"
-msgstr ""
-
-#: includes/admin/class-tools-page.php:336
-msgid "Please upload a file to import"
-msgstr ""
-
-#: includes/admin/sidebar.php:13
-msgid "Quick links"
-msgstr ""
-
-#: includes/admin/sidebar.php:19
-msgid "Snippetz plugin homepage"
-msgstr ""
-
-#: includes/admin/sidebar.php:22
-msgid "Documentation"
-msgstr ""
-
-#: includes/admin/sidebar.php:25
-msgid "FAQ"
-msgstr ""
-
-#: includes/admin/sidebar.php:31
-msgid "Reviews"
-msgstr ""
-
-#: includes/admin/sidebar.php:34
-msgid "Github repository"
-msgstr ""
-
-#: includes/admin/sidebar.php:37
-msgid "Ajay's blog"
-msgstr ""
-
-#: includes/admin/sidebar.php:45
-msgid "WebberZone plugins"
-msgstr ""
-
-#: includes/admin/sidebar.php:50
-msgid "Contextual Related Posts"
-msgstr ""
-
-#: includes/admin/sidebar.php:51
-msgid "Top 10"
-msgstr ""
-
-#: includes/admin/sidebar.php:52
-msgid "Knowledge Base"
-msgstr ""
-
-#: includes/admin/sidebar.php:53
-msgid "Better Search"
-msgstr ""
-
-#: includes/admin/sidebar.php:54
-msgid "Followed Posts"
-msgstr ""
-
-#: includes/admin/sidebar.php:56
-msgid "Popular Authors"
-msgstr ""
-
-#: includes/admin/sidebar.php:57
-msgid "Auto Close"
-msgstr ""
-
-#: includes/snippets/class-admin-columns.php:70
-msgid "External File"
-msgstr ""
-
-#. translators: %s: Snippet type (CSS or JS).
-#: includes/snippets/class-admin-columns.php:158
-#, php-format
-msgid "View %s file"
-msgstr ""
-
-#. translators: 1: Snippet type (CSS or JS). 2: Snippet title.
-#: includes/snippets/class-admin-columns.php:163
-#, php-format
-msgid "View %1$s file for %2$s"
-msgstr ""
-
-#: includes/snippets/class-admin-columns.php:174
-msgid "File not generated"
-msgstr ""
-
-#. translators: %s: Search term
-#: includes/snippets/class-metabox.php:75
-#, php-format
-msgid "No results found for \"%s\""
-msgstr ""
-
-#: includes/snippets/class-metabox.php:261
-msgid "Snippet File Stats:"
-msgstr ""
-
-#. translators: %s: File URL
-#: includes/snippets/class-metabox.php:265
-#, php-format
-msgid "URL: %s"
-msgstr ""
-
-#. translators: %s: File size
-#: includes/snippets/class-metabox.php:268
-#, php-format
-msgid "Size: %s"
-msgstr ""
-
-#. translators: %s: Last Modified
-#: includes/snippets/class-metabox.php:271
-#, php-format
-msgid "Last Modified: %s"
-msgstr ""
-
-#: includes/admin/sidebar.php:10
-msgid "Support WebberZone Snippetz"
-msgstr ""
-
-#: includes/admin/sidebar.php:55
-msgid "Link Warnings"
-msgstr ""
-
-#: includes/admin/sidebar.php:66
-msgid "Follow us"
-msgstr ""
-
-#: includes/snippets/class-metabox.php:145
-msgid "Set conditions to control where this snippet appears. Blank conditions are ignored. If all conditions are left blank the snippet will not be displayed. Use OR to show when any one condition matches, or AND to require all conditions to match."
-msgstr ""
-
-#: includes/snippets/class-snippets.php:376
-#: includes/snippets/class-snippets.php:411
-#: includes/snippets/class-snippets.php:424
-msgid "Insert Snippet"
-msgstr ""
-
-#: includes/snippets/class-snippets.php:404
-msgid "Choose a snippet"
-msgstr ""
-
-#: includes/snippets/class-snippets.php:406
-msgid "Select a snippet"
-msgstr ""
-
-#: includes/admin/class-settings.php:140
-msgid "Setting modified from its default value"
-msgstr ""
-
-#: includes/admin/class-settings.php:141
-msgid "Default"
-msgstr ""
-
-#: includes/admin/class-settings.php:142
-msgid "None"
-msgstr ""
-
-#: includes/admin/class-settings.php:143
-msgid "Move item up"
-msgstr ""
-
-#: includes/admin/class-settings.php:144
-msgid "Move item down"
-msgstr ""
-
-#: includes/admin/class-settings.php:145
-msgid "Remove item"
 msgstr ""
