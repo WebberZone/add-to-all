@@ -100,7 +100,11 @@ WebberZone Snippetz is one of the many plugins developed by WebberZone. Check ou
 
 == Changelog ==
 
-= 2.4.6 =
+= 2.4.7 =
+
+**Security**
+
+* Password-protected snippets are not rendered to visitors who cannot edit them.
 
 **Changed**
 
