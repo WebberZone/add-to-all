@@ -5,7 +5,6 @@ Guidance for Claude Code (claude.ai/code) working in this repository.
 ## Response Rules
 
 - Return only the changed function or section, not the full file
-- No explanation unless asked
 - No out-of-scope suggestions
 - Skip preamble and trailing summaries
 
@@ -24,7 +23,7 @@ Guidance for Claude Code (claude.ai/code) working in this repository.
 
 ## Plugin Overview
 
-**WebberZone Snippetz** (slug `add-to-all`, v2.4.1) lets users insert code snippets (HTML/CSS/JS) into a WordPress site's header, body open, footer, content, or feed, and manages a `ata_snippets` CPT for reusable named snippets. Namespace: `WebberZone\Snippetz`. Requires WordPress 6.7+, PHP 7.4+. No Freemius.
+**WebberZone Snippetz** (slug `add-to-all`) lets users insert code snippets (HTML/CSS/JS) into a WordPress site's header, body open, footer, content, or feed, and manages a `ata_snippets` CPT for reusable named snippets. Namespace: `WebberZone\Snippetz`. Requires WordPress 6.7+, PHP 7.4+. No Freemius.
 
 Constants defined in `add-to-all.php`: `WZ_SNIPPETZ_VERSION`, `WZ_SNIPPETZ_FILE`, `WZ_SNIPPETZ_DIR`, `WZ_SNIPPETZ_URL`.
 
@@ -74,7 +73,7 @@ The copy list is derived from `composer.lock`'s non-dev `packages`, so adding a 
 
 A missing directory, an unreadable lock, or an empty derived list is a hard `exit 1`, never a warning: a warning ships a silently broken zip.
 
-Verify a change by building the zip and loading the classes from the extracted tree, not by reading the script. `composer zip` runs `composer install --no-dev`, so follow it with a plain `composer install` to restore dev dependencies.
+Verify a change to `build-zip.sh` or the runtime dependencies by building the zip and loading the classes from the extracted tree, not by reading the script. `composer zip` runs `composer install --no-dev`, so follow it with a plain `composer install` to restore dev dependencies.
 
 ## Architecture
 
@@ -140,4 +139,4 @@ The Settings API (`includes/admin/settings/*.php`) and Admin Banner (`includes/a
 
 ## Versioning
 
-WordPress-style: once a version is released (matches `Stable tag`/git tag), all further changes — code, `@since`, changelog — go in the next version: `X.Y.(Z+1)` for fixes, `X.(Y+1).0` for features/deprecations. Never `X+1.0.0`. Full rule: [../CLAUDE.md](../CLAUDE.md#versioning).
+WordPress-style: once a version is released (matches `Stable tag`/git tag), all further changes — code, `@since`, changelog — go in the next version: `X.Y.(Z+1)` for fixes, `X.(Y+1).0` for features/deprecations. Never `X+1.0.0`. Full rule: the `webberzone-release` skill.
