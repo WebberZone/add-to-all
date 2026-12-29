@@ -130,22 +130,36 @@ class Settings {
 	 */
 	public function get_translation_strings() {
 		$strings = array(
-			'page_header'          => esc_html__( 'WebberZone Snippetz Settings', 'add-to-all' ),
-			'reset_message'        => esc_html__( 'Settings have been reset to their default values. Reload this page to view the updated settings.', 'add-to-all' ),
-			'success_message'      => esc_html__( 'Settings updated.', 'add-to-all' ),
-			'save_changes'         => esc_html__( 'Save Changes', 'add-to-all' ),
-			'reset_settings'       => esc_html__( 'Reset all settings', 'add-to-all' ),
-			'reset_button_confirm' => esc_html__( 'Do you really want to reset all these settings to their default values?', 'add-to-all' ),
-			'reset_button_title'   => __( 'Reset settings?', 'add-to-all' ),
-			'reset_confirm_label'  => __( 'Reset all settings', 'add-to-all' ),
-			'cancel_label'         => __( 'Cancel' ),
-			'modified_field'       => esc_html__( 'Modified from default setting', 'add-to-all' ),
-			'modified_legend'      => esc_html__( 'Setting modified from its default value', 'add-to-all' ),
-			'default_label'        => esc_html__( 'Default', 'add-to-all' ),
-			'default_none'         => esc_html__( 'None', 'add-to-all' ),
-			'repeater_move_up'     => esc_html__( 'Move item up', 'add-to-all' ),
-			'repeater_move_down'   => esc_html__( 'Move item down', 'add-to-all' ),
-			'repeater_remove_item' => esc_html__( 'Remove item', 'add-to-all' ),
+			'page_header'           => esc_html__( 'WebberZone Snippetz Settings', 'add-to-all' ),
+			'reset_message'         => esc_html__( 'Settings have been reset to their default values. Reload this page to view the updated settings.', 'add-to-all' ),
+			'success_message'       => esc_html__( 'Settings updated.', 'add-to-all' ),
+			'save_changes'          => esc_html__( 'Save Changes', 'add-to-all' ),
+			'reset_settings'        => esc_html__( 'Reset all settings', 'add-to-all' ),
+			'reset_button_confirm'  => esc_html__( 'Do you really want to reset all these settings to their default values?', 'add-to-all' ),
+			'reset_button_title'    => __( 'Reset settings?', 'add-to-all' ),
+			'reset_confirm_label'   => __( 'Reset all settings', 'add-to-all' ),
+			'cancel_label'          => __( 'Cancel' ),
+			'modified_field'        => esc_html__( 'Modified from default setting', 'add-to-all' ),
+			'modified_legend'       => esc_html__( 'Setting modified from its default value', 'add-to-all' ),
+			'default_label'         => esc_html__( 'Default', 'add-to-all' ),
+			'default_none'          => esc_html__( 'None', 'add-to-all' ),
+			'repeater_move_up'      => esc_html__( 'Move item up', 'add-to-all' ),
+			'repeater_move_down'    => esc_html__( 'Move item down', 'add-to-all' ),
+			'repeater_remove_item'  => esc_html__( 'Remove item', 'add-to-all' ),
+			'button_label'          => esc_html__( 'Choose File', 'add-to-all' ),
+			'previous_saved'        => esc_html__( 'Previously saved', 'add-to-all' ),
+			'repeater_new_item'     => esc_html__( 'New Item', 'add-to-all' ),
+			'required_label'        => esc_html__( 'Required', 'add-to-all' ),
+			/* translators: %s: Search query. */
+			'tom_select_no_results' => __( 'No results found for "%s"', 'add-to-all' ),
+			'search_placeholder'    => esc_attr__( 'Search settings', 'add-to-all' ),
+			'search_no_results'     => esc_html__( 'No settings found. Try a different search term.', 'add-to-all' ),
+			'search_clear'          => esc_attr__( 'Clear search', 'add-to-all' ),
+			/* translators: %d: Number of settings. */
+			'search_results_single' => esc_html__( '%d setting found.', 'add-to-all' ),
+			/* translators: %d: Number of settings. */
+			'search_results_plural' => esc_html__( '%d settings found.', 'add-to-all' ),
+			'search_matches_label'  => esc_html__( 'matching settings', 'add-to-all' ),
 		);
 
 		/**
