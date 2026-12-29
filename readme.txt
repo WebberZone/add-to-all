@@ -106,6 +106,12 @@ WebberZone Snippetz is one of the many plugins developed by WebberZone. Check ou
 
 * Settings reset confirmations now use accessible dialogs.
 
+**Fixed**
+
+* Settings links with a `tab` parameter opened the first tab instead.
+* Settings tab scripts could break tabbed fields on post edit screens.
+* Some settings screen text, including search messages, could not be translated.
+
 = 2.4.6 =
 
 **Security**
