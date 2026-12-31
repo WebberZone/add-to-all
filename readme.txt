@@ -2,7 +2,7 @@
 Tags: code, snippets, html, css, javascript
 Contributors: Ajay, webberzone
 Donate link: https://webberzone.com/go/donate-wz
-Stable tag: 2.4.6
+Stable tag: 2.4.7
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -108,9 +108,11 @@ WebberZone Snippetz is one of the many plugins developed by WebberZone. Check ou
 
 **Fixed**
 
+* Pressing Enter in the setup wizard went to the previous step instead of advancing.
 * Settings links with a `tab` parameter opened the first tab instead.
 * Settings tab scripts could break tabbed fields on post edit screens.
 * Some settings screen text, including search messages, could not be translated.
+* Screen readers did not announce labels for some meta box fields and option groups.
 
 = 2.4.6 =
 
@@ -209,5 +211,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 2.4.5 =
-Keeps backslashes in settings values and adds a Save Changes button to the settings navigation. No action needed.
+= 2.4.7 =
+Fixes the setup wizard Enter key, settings tabs, and meta box labels for screen readers. Reset confirmations now use accessible dialogs. No action needed.
