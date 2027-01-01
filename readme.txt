@@ -109,6 +109,7 @@ WebberZone Snippetz is one of the many plugins developed by WebberZone. Check ou
 = 2.5.0 =
 
 Release date: 1 January 2027
+Release post: [WebberZone Snippetz v2.5](https://webberzone.com/announcements/snippetz-v2-5/)
 
 **Added**
 
