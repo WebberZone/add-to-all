@@ -242,7 +242,7 @@ class Metabox {
 	 * The metabox API deletes unchecked values, so a missing key would otherwise
 	 * fall back to the default enabled state.
 	 *
-	 * @since 2.4.8
+	 * @since 2.5.0
 	 *
 	 * @param int $post_id Snippet ID.
 	 */

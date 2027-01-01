@@ -2,7 +2,7 @@
 /**
  * REST access to snippets.
  *
- * @since 2.4.8
+ * @since 2.5.0
  *
  * @package WebberZone\Snippetz
  */
@@ -14,14 +14,14 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Require settings access when reading snippets through REST.
  *
- * @since 2.4.8
+ * @since 2.5.0
  */
 class REST_Controller extends \WP_REST_Posts_Controller {
 
 	/**
 	 * Register the insertion selector route.
 	 *
-	 * @since 2.4.8
+	 * @since 2.5.0
 	 */
 	public static function register_selector_routes() {
 		register_rest_route(
@@ -50,7 +50,7 @@ class REST_Controller extends \WP_REST_Posts_Controller {
 	/**
 	 * Check permission to list snippets for insertion.
 	 *
-	 * @since 2.4.8
+	 * @since 2.5.0
 	 *
 	 * @return true|\WP_Error
 	 */
@@ -65,7 +65,7 @@ class REST_Controller extends \WP_REST_Posts_Controller {
 	/**
 	 * Return selector metadata for snippets the current user may insert.
 	 *
-	 * @since 2.4.8
+	 * @since 2.5.0
 	 *
 	 * @param \WP_REST_Request $request REST request.
 	 * @return \WP_REST_Response
@@ -85,7 +85,7 @@ class REST_Controller extends \WP_REST_Posts_Controller {
 	/**
 	 * Check permission to list snippets.
 	 *
-	 * @since 2.4.8
+	 * @since 2.5.0
 	 *
 	 * @param \WP_REST_Request $request REST request.
 	 * @return true|\WP_Error
@@ -101,7 +101,7 @@ class REST_Controller extends \WP_REST_Posts_Controller {
 	/**
 	 * Check read permission, including for individually requested or embedded snippets.
 	 *
-	 * @since 2.4.8
+	 * @since 2.5.0
 	 *
 	 * @param \WP_Post $post Snippet.
 	 * @return bool

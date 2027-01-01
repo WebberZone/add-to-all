@@ -106,7 +106,7 @@ WebberZone Snippetz is one of the many plugins developed by WebberZone. Check ou
 
 == Changelog ==
 
-= 2.4.8 =
+= 2.5.0 =
 
 **Added**
 
@@ -233,5 +233,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 2.4.8 =
+= 2.5.0 =
 Tightens snippet visibility, preserves settings when an import fails, and adds a per-snippet control for author and editor insertion. If you use combined assets, regenerate them from Snippetz Tools.

@@ -201,7 +201,7 @@ class Functions {
 	 *
 	 * Missing meta defaults to allowed so existing snippets stay available.
 	 *
-	 * @since 2.4.8
+	 * @since 2.5.0
 	 *
 	 * @param int $snippet_id Snippet ID.
 	 * @return bool
@@ -213,7 +213,7 @@ class Functions {
 	/**
 	 * Check whether the current user may select a snippet in insertion controls.
 	 *
-	 * @since 2.4.8
+	 * @since 2.5.0
 	 *
 	 * @param mixed $snippet             Snippet to check.
 	 * @param bool  $include_restricted  Whether to keep a public snippet that is already referenced.
@@ -234,7 +234,7 @@ class Functions {
 	/**
 	 * Get snippets available to the current user in insertion controls.
 	 *
-	 * @since 2.4.8
+	 * @since 2.5.0
 	 *
 	 * @param string $search     Optional title search.
 	 * @param int    $include_id Optional snippet ID to keep for an existing reference.
@@ -275,7 +275,7 @@ class Functions {
 	/**
 	 * Format a snippet for the insertion selector.
 	 *
-	 * @since 2.4.8
+	 * @since 2.5.0
 	 *
 	 * @param \WP_Post $snippet Snippet.
 	 * @return array{id:int,title:string,type:string}
@@ -293,7 +293,7 @@ class Functions {
 	 *
 	 * Existing saved snippet IDs stay in place. Manual shortcodes are not rewritten.
 	 *
-	 * @since 2.4.8
+	 * @since 2.5.0
 	 *
 	 * @param array $data    Slashed post data.
 	 * @param array $postarr Raw post data.
@@ -323,7 +323,7 @@ class Functions {
 	/**
 	 * Collect snippet IDs referenced by Snippetz blocks.
 	 *
-	 * @since 2.4.8
+	 * @since 2.5.0
 	 *
 	 * @param string $content Post content.
 	 * @return int[]
@@ -338,7 +338,7 @@ class Functions {
 	/**
 	 * Reset newly introduced block snippet IDs that the current user may not insert.
 	 *
-	 * @since 2.4.8
+	 * @since 2.5.0
 	 *
 	 * @param string $content      Post content.
 	 * @param int[]  $existing_ids Snippet IDs already saved in the post.
@@ -354,7 +354,7 @@ class Functions {
 	/**
 	 * Walk blocks and collect Snippetz snippet IDs.
 	 *
-	 * @since 2.4.8
+	 * @since 2.5.0
 	 *
 	 * @param array $blocks Blocks.
 	 * @param int[] $ids    Collected IDs.
@@ -377,7 +377,7 @@ class Functions {
 	/**
 	 * Reset disallowed Snippetz block IDs that were not already saved.
 	 *
-	 * @since 2.4.8
+	 * @since 2.5.0
 	 *
 	 * @param array $blocks       Blocks.
 	 * @param int[] $existing_ids Snippet IDs already saved in the post.
