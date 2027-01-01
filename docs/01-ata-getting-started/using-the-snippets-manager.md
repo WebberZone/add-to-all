@@ -82,6 +82,14 @@ The global **Snippet content priority** setting in **Settings → General** sets
 
 Check **Disable Snippet** in the metabox to temporarily suppress a snippet without deleting it. The snippet data is preserved and the setting can be reversed at any time. Visitors receive no output from inline embeds of a disabled or unpublished snippet. Users who can edit that snippet can still preview it through an inline embed.
 
+## Allowing non-admin users to insert a snippet
+
+**Allow non-admin users to insert this snippet** is on by default, including for existing snippets that have no saved value. When it is on, authors and editors who can edit posts can select a published, enabled snippet in the Snippetz block and the Classic Editor **Insert Snippet** control. Those controls show the snippet ID and title only.
+
+Turn the setting off to omit the snippet from non-admin insertion controls. Administrators can still select and manage the snippet. Creating, editing, and deleting snippets remains administrator-only.
+
+This setting does not change automatic placement, existing visibility or password rules, or already saved content. A manually entered `[[ata_snippet]]` shortcode, or a block that already references the snippet, still renders when the snippet is otherwise visible. The insertion controls are not a full access-control boundary for shortcodes typed by hand.
+
 ## Embedding snippets inline
 
 Use the `[[ata_snippet id=""]]` shortcode or the **WebberZone Snippetz** block to embed a snippet directly inside post or page content. See [Snippetz Shortcode and Block](https://webberzone.com/support/knowledgebase/snippetz-shortcode-and-block/) for details.

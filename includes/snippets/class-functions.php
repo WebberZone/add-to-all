@@ -38,7 +38,7 @@ class Functions {
 
 		Hook_Registry::add_filter( 'the_content', array( $this, 'snippets_content' ), $priority );
 
-		Hook_Registry::add_action( 'save_post_ata_snippets', array( $this, 'save_snippet_file' ), 10, 2 );
+		Hook_Registry::add_action( 'wp_after_insert_post', array( __CLASS__, 'save_snippet_file' ), 10, 2 );
 		Hook_Registry::add_action( 'before_delete_post', array( $this, 'delete_snippet_file' ) );
 	}
 
@@ -186,6 +186,224 @@ class Functions {
 
 
 	/**
+	 * Check whether a snippet is suitable for automatic placement and public assets.
+	 *
+	 * @param mixed $snippet Snippet to check.
+	 * @return bool
+	 */
+	public static function is_public_snippet( $snippet ) {
+		return $snippet instanceof \WP_Post && 'ata_snippets' === $snippet->post_type && 'publish' === $snippet->post_status
+			&& '' === $snippet->post_password && ! get_post_meta( $snippet->ID, '_ata_disable_snippet', true );
+	}
+
+	/**
+	 * Check whether non-admin users may insert a snippet.
+	 *
+	 * Missing meta defaults to allowed so existing snippets stay available.
+	 *
+	 * @since 2.4.8
+	 *
+	 * @param int $snippet_id Snippet ID.
+	 * @return bool
+	 */
+	public static function allows_non_admin_insert( $snippet_id ) {
+		return 'no' !== get_post_meta( (int) $snippet_id, '_ata_allow_non_admin_insert', true );
+	}
+
+	/**
+	 * Check whether the current user may select a snippet in insertion controls.
+	 *
+	 * @since 2.4.8
+	 *
+	 * @param mixed $snippet             Snippet to check.
+	 * @param bool  $include_restricted  Whether to keep a public snippet that is already referenced.
+	 * @return bool
+	 */
+	public static function is_selectable_snippet( $snippet, $include_restricted = false ) {
+		if ( ! self::is_public_snippet( $snippet ) ) {
+			return false;
+		}
+
+		if ( $include_restricted || current_user_can( 'manage_options' ) ) {
+			return true;
+		}
+
+		return self::allows_non_admin_insert( $snippet->ID );
+	}
+
+	/**
+	 * Get snippets available to the current user in insertion controls.
+	 *
+	 * @since 2.4.8
+	 *
+	 * @param string $search     Optional title search.
+	 * @param int    $include_id Optional snippet ID to keep for an existing reference.
+	 * @return \WP_Post[]
+	 */
+	public static function get_selector_snippets( $search = '', $include_id = 0 ) {
+		$args = array(
+			'post_type'      => 'ata_snippets',
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+			'orderby'        => 'title',
+			'order'          => 'ASC',
+			'has_password'   => false,
+		);
+
+		$snippets = array();
+		foreach ( get_posts( $args ) as $snippet ) {
+			if ( '' !== $search && false === stripos( get_the_title( $snippet ), $search ) ) {
+				continue;
+			}
+
+			if ( self::is_selectable_snippet( $snippet ) ) {
+				$snippets[ $snippet->ID ] = $snippet;
+			}
+		}
+
+		$include_id = absint( $include_id );
+		if ( $include_id && ! isset( $snippets[ $include_id ] ) ) {
+			$included = get_post( $include_id );
+			if ( self::is_selectable_snippet( $included, true ) ) {
+				$snippets[ $include_id ] = $included;
+			}
+		}
+
+		return array_values( $snippets );
+	}
+
+	/**
+	 * Format a snippet for the insertion selector.
+	 *
+	 * @since 2.4.8
+	 *
+	 * @param \WP_Post $snippet Snippet.
+	 * @return array{id:int,title:string,type:string}
+	 */
+	public static function get_selector_item( $snippet ) {
+		return array(
+			'id'    => (int) $snippet->ID,
+			'title' => get_the_title( $snippet ),
+			'type'  => self::get_snippet_type( $snippet ),
+		);
+	}
+
+	/**
+	 * Keep newly inserted block references within the supported insertion workflow.
+	 *
+	 * Existing saved snippet IDs stay in place. Manual shortcodes are not rewritten.
+	 *
+	 * @since 2.4.8
+	 *
+	 * @param array $data    Slashed post data.
+	 * @param array $postarr Raw post data.
+	 * @return array
+	 */
+	public static function restrict_block_snippet_insertions( $data, $postarr ) {
+		if ( current_user_can( 'manage_options' ) || ! current_user_can( 'edit_posts' ) ) {
+			return $data;
+		}
+
+		$content = isset( $data['post_content'] ) ? wp_unslash( $data['post_content'] ) : '';
+		if ( false === strpos( $content, 'webberzone/snippetz' ) ) {
+			return $data;
+		}
+
+		$post_id     = isset( $postarr['ID'] ) ? (int) $postarr['ID'] : 0;
+		$old_content = $post_id ? (string) get_post_field( 'post_content', $post_id, 'raw' ) : '';
+		$restricted  = self::restrict_block_snippet_ids( $content, self::get_block_snippet_ids( $old_content ) );
+
+		if ( $restricted !== $content ) {
+			$data['post_content'] = wp_slash( $restricted );
+		}
+
+		return $data;
+	}
+
+	/**
+	 * Collect snippet IDs referenced by Snippetz blocks.
+	 *
+	 * @since 2.4.8
+	 *
+	 * @param string $content Post content.
+	 * @return int[]
+	 */
+	private static function get_block_snippet_ids( $content ) {
+		$ids = array();
+		self::walk_snippet_blocks( parse_blocks( $content ), $ids );
+
+		return $ids;
+	}
+
+	/**
+	 * Reset newly introduced block snippet IDs that the current user may not insert.
+	 *
+	 * @since 2.4.8
+	 *
+	 * @param string $content      Post content.
+	 * @param int[]  $existing_ids Snippet IDs already saved in the post.
+	 * @return string
+	 */
+	private static function restrict_block_snippet_ids( $content, $existing_ids ) {
+		$blocks  = parse_blocks( $content );
+		$changed = self::restrict_snippet_blocks( $blocks, $existing_ids );
+
+		return $changed ? serialize_blocks( $blocks ) : $content;
+	}
+
+	/**
+	 * Walk blocks and collect Snippetz snippet IDs.
+	 *
+	 * @since 2.4.8
+	 *
+	 * @param array $blocks Blocks.
+	 * @param int[] $ids    Collected IDs.
+	 */
+	private static function walk_snippet_blocks( $blocks, &$ids ) {
+		foreach ( $blocks as $block ) {
+			if ( isset( $block['blockName'] ) && 'webberzone/snippetz' === $block['blockName'] ) {
+				$snippet_id = isset( $block['attrs']['snippetId'] ) ? absint( $block['attrs']['snippetId'] ) : 0;
+				if ( $snippet_id ) {
+					$ids[] = $snippet_id;
+				}
+			}
+
+			if ( ! empty( $block['innerBlocks'] ) ) {
+				self::walk_snippet_blocks( $block['innerBlocks'], $ids );
+			}
+		}
+	}
+
+	/**
+	 * Reset disallowed Snippetz block IDs that were not already saved.
+	 *
+	 * @since 2.4.8
+	 *
+	 * @param array $blocks       Blocks.
+	 * @param int[] $existing_ids Snippet IDs already saved in the post.
+	 * @return bool Whether any block was changed.
+	 */
+	private static function restrict_snippet_blocks( &$blocks, $existing_ids ) {
+		$changed = false;
+
+		foreach ( $blocks as &$block ) {
+			if ( isset( $block['blockName'] ) && 'webberzone/snippetz' === $block['blockName'] ) {
+				$snippet_id = isset( $block['attrs']['snippetId'] ) ? absint( $block['attrs']['snippetId'] ) : 0;
+				if ( $snippet_id && ! in_array( $snippet_id, $existing_ids, true ) && ! self::is_selectable_snippet( get_post( $snippet_id ) ) ) {
+					$block['attrs']['snippetId'] = 0;
+					$changed                     = true;
+				}
+			}
+
+			if ( ! empty( $block['innerBlocks'] ) && self::restrict_snippet_blocks( $block['innerBlocks'], $existing_ids ) ) {
+				$changed = true;
+			}
+		}
+
+		return $changed;
+	}
+
+	/**
 	 * Retrieves an array of the latest snippets based on the location specified.
 	 *
 	 * @since 2.0.0
@@ -327,9 +545,10 @@ class Functions {
 	 * @return array<string,bool> Map of asset types to enqueue status.
 	 */
 	public static function enqueue_combined_assets() {
-		static $status = null;
-		if ( null !== $status ) {
-			return $status;
+		static $statuses = array();
+		$blog_id         = get_current_blog_id();
+		if ( isset( $statuses[ $blog_id ] ) ) {
+			return $statuses[ $blog_id ];
 		}
 
 		$status = array(
@@ -337,7 +556,7 @@ class Functions {
 			'js'  => false,
 		);
 
-		if ( ! ata_get_option( 'enable_combination' ) ) {
+		if ( ! ata_get_option( 'enable_combination' ) || ! get_option( 'ata_assets_visibility_checked' ) ) {
 			return $status;
 		}
 
@@ -358,6 +577,8 @@ class Functions {
 				$status['js'] = true;
 			}
 		}
+
+		$statuses[ $blog_id ] = $status;
 
 		return $status;
 	}
@@ -400,6 +621,10 @@ class Functions {
 
 		$snippets_with_priority = array();
 		foreach ( $snippets as $snippet ) {
+			if ( ! self::is_public_snippet( $snippet ) ) {
+				continue;
+			}
+
 			$priority                 = get_post_meta( $snippet->ID, '_ata_include_priority', true );
 			$snippets_with_priority[] = array(
 				'snippet'  => $snippet,
@@ -620,7 +845,8 @@ class Functions {
 	 * @return string External file URL or empty string.
 	 */
 	public static function get_snippet_file_url( $snippet_id, $snippet_type, $update_meta = true ) {
-		if ( ! $snippet_id || ! in_array( $snippet_type, array( 'css', 'js' ), true ) ) {
+		if ( ! $snippet_id || ! in_array( $snippet_type, array( 'css', 'js' ), true ) || ! self::is_public_snippet( get_post( $snippet_id ) )
+			|| ! get_option( 'ata_assets_visibility_checked' ) ) {
 			return '';
 		}
 
@@ -661,7 +887,7 @@ class Functions {
 			return $output;
 		}
 
-		if ( ata_get_option( 'enable_combination' ) ) {
+		if ( ata_get_option( 'enable_combination' ) && ( ! $snippet_id || self::is_public_snippet( get_post( $snippet_id ) ) ) ) {
 			$combined_status = self::enqueue_combined_assets();
 			if ( ! empty( $combined_status[ $snippet_type ] ) ) {
 				return '';
@@ -754,6 +980,11 @@ class Functions {
 			return false;
 		}
 
+		if ( ! self::is_public_snippet( $post ) ) {
+			Minifier::delete_snippet_assets( $post_id );
+			return false;
+		}
+
 		if ( ! ata_get_option( 'enable_external_css_js' ) ) {
 			return false;
 		}
@@ -830,13 +1061,14 @@ class Functions {
 	 * @param int      $post_id Post ID.
 	 * @param \WP_Post $post    Post object.
 	 */
-	public function save_snippet_file( $post_id, $post ) {
-		if ( wp_is_post_autosave( $post_id ) || wp_is_post_revision( $post_id ) ) {
+	public static function save_snippet_file( $post_id, $post ) {
+		if ( 'ata_snippets' !== $post->post_type || wp_is_post_autosave( $post_id ) || wp_is_post_revision( $post_id ) ) {
 			return;
 		}
 
 		self::generate_snippet_file( $post_id, $post );
 
+		Minifier::invalidate_combined_assets();
 		if ( ata_get_option( 'enable_combination' ) ) {
 			Minifier::save_combined_css();
 			Minifier::save_combined_js();
@@ -853,13 +1085,7 @@ class Functions {
 			return;
 		}
 
-		$url = get_post_meta( $post_id, '_ata_snippet_file', true );
-		if ( $url ) {
-			$upload_dir = wp_upload_dir();
-			$path       = str_replace( $upload_dir['baseurl'], $upload_dir['basedir'], $url );
-			if ( file_exists( $path ) ) {
-				wp_delete_file( $path );
-			}
-		}
+		Minifier::delete_snippet_assets( $post_id );
+		Minifier::invalidate_combined_assets();
 	}
 }

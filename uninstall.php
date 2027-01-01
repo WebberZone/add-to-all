@@ -37,6 +37,7 @@ function ata_delete_data() {
 	global $wpdb;
 
 	delete_option( 'ata_settings' );
+	delete_option( 'ata_assets_visibility_checked' );
 	delete_option( 'ald_ata_settings' );
 	delete_transient( 'ata_first_post_year' );
 

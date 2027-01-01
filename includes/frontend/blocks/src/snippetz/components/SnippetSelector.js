@@ -3,85 +3,86 @@
  */
 import { __ } from '@wordpress/i18n';
 import { ComboboxControl } from '@wordpress/components';
-import { useSelect } from '@wordpress/data';
-import { store as coreDataStore } from '@wordpress/core-data';
-import { useState } from '@wordpress/element';
+import { useEffect, useState } from '@wordpress/element';
+import apiFetch from '@wordpress/api-fetch';
+import { addQueryArgs } from '@wordpress/url';
 
 /**
  * Get formatted label with snippet type
  *
- * @param {Object} snippet Snippet object with title and meta
+ * @param {Object} snippet Snippet selector item.
  * @return {string} Formatted label
  */
-const getFormattedLabel = (snippet) => {
-	const title = snippet.title.rendered || __('(No title)', 'add-to-all');
-	const type = snippet.meta._ata_snippet_type || 'html';
-	return `${title} (${type.toUpperCase()})`;
+export const getFormattedLabel = ( snippet ) => {
+	const title = snippet.title || __( '(No title)', 'add-to-all' );
+	const type = snippet.type || 'html';
+	return `${ title } (${ type.toUpperCase() })`;
 };
+
+/**
+ * Fetch snippets the current user may insert.
+ *
+ * @param {Object} params Query params.
+ * @return {Promise<Array>} Selector items.
+ */
+export const fetchSelectorSnippets = ( params = {} ) =>
+	apiFetch( {
+		path: addQueryArgs( '/webberzone/v1/snippet-selector', params ),
+	} );
 
 /**
  * SnippetSelector component for selecting a snippet from the available snippets.
  *
- * @param {Object} props Component props.
- * @param {number} props.value Currently selected snippet ID.
+ * @param {Object}   props          Component props.
+ * @param {number}   props.value    Currently selected snippet ID.
  * @param {Function} props.onChange Callback function when selection changes.
  * @return {Element} Component to render.
  */
-export default function SnippetSelector({ value, onChange }) {
-	const [searchInput, setSearchInput] = useState('');
+export default function SnippetSelector( { value, onChange } ) {
+	const [ searchInput, setSearchInput ] = useState( '' );
+	const [ snippets, setSnippets ] = useState( [] );
 
-	const { snippets, selectedSnippet, isLoading } = useSelect(
-		(select) => {
-			const { getEntityRecords, getEntityRecord } = select(coreDataStore);
-			const query = {
-				per_page: 20,
-				_fields: ['id', 'title', 'meta'],
-				orderby: 'title',
-				order: 'asc',
-				search: searchInput || undefined,
-			};
+	useEffect( () => {
+		let cancelled = false;
 
-			return {
-				snippets: getEntityRecords('postType', 'ata_snippets', query),
-				selectedSnippet: value
-					? getEntityRecord('postType', 'ata_snippets', value, {
-							_fields: ['id', 'title', 'meta'],
-						})
-					: null,
-				isLoading: select(coreDataStore).isResolving(
-					'getEntityRecords',
-					['postType', 'ata_snippets', query]
-				),
-			};
-		},
-		[searchInput, value]
-	);
+		fetchSelectorSnippets( {
+			search: searchInput || undefined,
+			include: value || undefined,
+		} )
+			.then( ( items ) => {
+				if ( ! cancelled ) {
+					setSnippets( Array.isArray( items ) ? items : [] );
+				}
+			} )
+			.catch( () => {
+				if ( ! cancelled ) {
+					setSnippets( [] );
+				}
+			} );
 
-	const options = (snippets || []).map((snippet) => ({
+		return () => {
+			cancelled = true;
+		};
+	}, [ searchInput, value ] );
+
+	const options = snippets.map( ( snippet ) => ( {
 		value: snippet.id,
-		label: getFormattedLabel(snippet),
-	}));
-
-	// If we have a selected value but it's not in the current options,
-	// add it to the options list
-	if (selectedSnippet && !options.find((option) => option.value === value)) {
-		options.unshift({
-			value: selectedSnippet.id,
-			label: getFormattedLabel(selectedSnippet),
-		});
-	}
+		label: getFormattedLabel( snippet ),
+	} ) );
 
 	return (
 		<ComboboxControl
 			__next40pxDefaultSize
 			__nextHasNoMarginBottom
-			label={__('Choose Snippet', 'add-to-all')}
-			value={value || 0}
-			onChange={(newValue) =>
-				onChange(newValue ? parseInt(newValue, 10) : 0)
+			label={ __( 'Choose Snippet', 'add-to-all' ) }
+			value={ value || 0 }
+			onChange={ ( newValue ) =>
+				onChange( newValue ? parseInt( newValue, 10 ) : 0 )
 			}
-			options={options}
-			onFilterValueChange={(inputValue) => setSearchInput(inputValue)}
+			options={ options }
+			onFilterValueChange={ ( inputValue ) =>
+				setSearchInput( inputValue )
+			}
 		/>
 	);
 }

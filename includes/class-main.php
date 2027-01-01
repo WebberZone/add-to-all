@@ -142,6 +142,7 @@ final class Main {
 	 */
 	public function hooks() {
 		Hook_Registry::add_action( 'init', array( $this, 'init_admin' ) );
+		Hook_Registry::add_action( 'init', array( Snippets\Minifier::class, 'reconcile_public_assets' ) );
 		Hook_Registry::add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
 		Hook_Registry::add_action( 'wp_head', array( $this, 'wp_head' ) );
 		Hook_Registry::add_action( 'wp_body_open', array( $this, 'wp_body_open' ) );

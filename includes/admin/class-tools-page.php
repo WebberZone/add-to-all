@@ -322,24 +322,21 @@ class Tools_Page {
 		}
 
 		$filename = 'import_settings_file';
+		$name     = $_FILES[ $filename ]['name'] ?? ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Only the validated file extension is used.
+		$tmp      = $_FILES[ $filename ]['tmp_name'] ?? ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Checked as an actual uploaded file below.
 
-		$tmp       = isset( $_FILES[ $filename ]['name'] ) ? explode( '.', sanitize_file_name( wp_unslash( $_FILES[ $filename ]['name'] ) ) ) : array();
-		$extension = end( $tmp );
-
-		if ( 'json' !== $extension ) {
-			wp_die( esc_html__( 'Please upload a valid .json file', 'add-to-all' ) );
+		if ( ! is_string( $name ) || 'json' !== strtolower( pathinfo( $name, PATHINFO_EXTENSION ) ) || ! is_string( $tmp ) ||
+			UPLOAD_ERR_OK !== ( $_FILES[ $filename ]['error'] ?? null ) || ! is_uploaded_file( $tmp ) || ! is_readable( $tmp ) ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- The upload status is matched strictly.
+			wp_die( esc_html__( 'Please upload a readable .json settings file.', 'add-to-all' ), '', array( 'response' => 400 ) );
 		}
 
-		$import_file = isset( $_FILES[ $filename ]['tmp_name'] ) ? ( wp_unslash( $_FILES[ $filename ]['tmp_name'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$json     = file_get_contents( $tmp ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		$decoded  = is_string( $json ) && '{' === substr( ltrim( $json, " \t\n\r" ), 0, 1 ) ? json_decode( $json, true ) : null;
+		$settings = is_array( $decoded ) ? Settings::sanitize_all( $decoded ) : array();
 
-		if ( empty( $import_file ) ) {
-			wp_die( esc_html__( 'Please upload a file to import', 'add-to-all' ) );
+		if ( ! $settings ) {
+			wp_die( esc_html__( 'The file does not contain valid Snippetz settings. Your settings were kept.', 'add-to-all' ), '', array( 'response' => 400 ) );
 		}
-
-		// Retrieve the settings from the file and convert the json object to an array.
-		$settings = (array) json_decode( file_get_contents( $import_file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-
-		$settings = Settings::sanitize_all( $settings );
 
 		update_option( 'ata_settings', $settings );
 

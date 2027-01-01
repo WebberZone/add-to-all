@@ -263,6 +263,10 @@ class Admin_Columns {
 		$new_status = ! $disabled;
 
 		update_post_meta( $post_id, self::DISABLE_META_KEY, $new_status );
+		$post = get_post( $post_id );
+		if ( $post instanceof \WP_Post ) {
+			Functions::save_snippet_file( $post_id, $post );
+		}
 
 		wp_send_json_success(
 			array(

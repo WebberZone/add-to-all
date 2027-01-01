@@ -15,6 +15,8 @@ toc: true
 
 All three require the Snippets Manager to be enabled (**Snippetz → Settings → General → Enable Snippets Manager**) and a published, enabled snippet to exist. Visitors receive no output for unpublished or disabled snippets. A user who can edit the specific snippet can preview its output through an inline embed.
 
+Authors and editors can insert snippets through the block and Classic Editor controls when **Allow non-admin users to insert this snippet** is on. That setting defaults to on. The selector lists published, enabled snippets by ID and title. Turning the setting off omits the snippet from those non-admin controls. It does not remove existing saved blocks or stop a manually entered `[[ata_snippet]]` shortcode from rendering when the snippet is otherwise visible.
+
 ## `[[ata_snippet]]` shortcode
 
 ```text
@@ -40,7 +42,7 @@ HTML snippets are wrapped in `<div class="ata_snippet ata_snippet_{id} ata_snipp
 
 The **WebberZone Snippetz** block (`webberzone/snippetz`) is available in the block inserter under **Widgets**.
 
-Select the snippet to embed from the dropdown in the block sidebar. The block renders the snippet content in the editor preview and on the front end.
+Select the snippet to embed from the dropdown in the block sidebar. The block renders the snippet content in the editor preview and on the front end. Authors and editors see only snippets they are allowed to insert. An already saved block keeps its snippet ID if that setting is later turned off.
 
 **Block attributes:**
 
@@ -55,7 +57,7 @@ CSS and JS snippets embedded via the block are enqueued using the standard WordP
 
 When the Classic Editor is active, an **Insert Snippet** button appears in the editor toolbar on post and page edit screens. The button is not shown on the snippet editing screen itself, and it is not available in the block editor.
 
-Clicking the button opens a modal where you can choose from any published snippet. After selecting a snippet and clicking **Insert Snippet**, the shortcode `[[ata_snippet id="..."]]` is inserted at the cursor position in the editor.
+Clicking the button opens a modal where you can choose from the published, enabled snippets you are allowed to insert. After selecting a snippet and clicking **Insert Snippet**, the shortcode `[[ata_snippet id="..."]]` is inserted at the cursor position in the editor. A shortcode typed by hand is not limited by the insertion selector.
 
 This requires at least one published snippet in the Snippets Manager. If no snippets exist, the dropdown will be empty.
 

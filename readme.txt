@@ -65,6 +65,12 @@ To create a snippet, go to Snippets > Add New in your WordPress dashboard. Give 
 
 To add a snippet to your site, go to Snippets > All Snippets in your WordPress dashboard. Find the snippet you want to add and click on Edit. Under the Display Options meta box, you can choose where you want to display your snippet (header, footer, content or feed) and when you want to display it (always or based on certain criteria). You can also set a priority for your snippet if you have multiple snippets in the same location.
 
+= Can authors and editors insert snippets? =
+
+Yes. **Allow non-admin users to insert this snippet** is on by default for new and existing snippets. Authors and editors can then select published, enabled snippets in the Snippetz block and the Classic Editor Insert Snippet button. The selector shows the snippet ID and title only. Administrators still create, edit, and delete snippets.
+
+Turn the setting off to omit that snippet from non-admin insertion controls. Existing saved blocks, automatic placement, and manually entered `[ata_snippet]` shortcodes keep working if the snippet is otherwise visible. The insertion controls are not a full access-control boundary for shortcodes typed by hand.
+
 = How do I use Google Analytics with WebberZone Snippetz? =
 
 To use Google Analytics with WebberZone Snippetz, go to Settings > WebberZone Snippetz in your WordPress dashboard. Under the Google Analytics tab, enter your Google Analytics tracking ID and enable tracking for your site.
@@ -99,6 +105,22 @@ WebberZone Snippetz is one of the many plugins developed by WebberZone. Check ou
 * [Auto-Close](https://wordpress.org/plugins/autoclose/) - Automatically close comments, pingbacks and trackbacks and manage revisions
 
 == Changelog ==
+
+= 2.4.8 =
+
+**Added**
+
+* Per-snippet setting that lets authors and editors insert a snippet. Defaults to on.
+
+**Security**
+
+* Restricted snippet REST reads to users who can manage settings.
+* Limited the insertion selector to snippet ID, title, and type for users who can edit posts.
+* Excluded password-protected and non-public snippets from automatic placement and shared CSS and JavaScript files.
+
+**Fixed**
+
+* Invalid settings imports now leave saved settings intact.
 
 = 2.4.7 =
 
@@ -211,5 +233,5 @@ For the changelog of earlier versions, please refer to the [releases page on Git
 
 == Upgrade Notice ==
 
-= 2.4.7 =
-Fixes the setup wizard Enter key, settings tabs, and meta box labels for screen readers. Reset confirmations now use accessible dialogs. No action needed.
+= 2.4.8 =
+Tightens snippet visibility, preserves settings when an import fails, and adds a per-snippet control for author and editor insertion. If you use combined assets, regenerate them from Snippetz Tools.
