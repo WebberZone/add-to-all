@@ -47,6 +47,16 @@ class Test_ATA_Snippet_Access extends WP_UnitTestCase {
 		$html = do_shortcode( '[ata_snippet id="' . $id . '"]' );
 
 		$this->assertSame( $expected, false !== strpos( $html, 'snippet-marker' ) );
+
+		// The same visibility rule applies to automatic placement, except that
+		// previews available only to administrators must never be auto-inserted.
+		update_post_meta( $id, '_ata_add_to_header', 1 );
+		update_post_meta( $id, '_ata_include_on_posttypes', 'post' );
+		$target = self::factory()->post->create();
+		$this->go_to( get_permalink( $target ) );
+		$automatic = \WebberZone\Snippetz\Snippets\Functions::get_snippets_content_by_location( 'header' );
+
+		$this->assertSame( 'publish' === $status && 'ata_snippets' === $type, false !== strpos( $automatic, 'snippet-marker' ) );
 	}
 
 	/**
