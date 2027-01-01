@@ -2,7 +2,7 @@
 Tags: code, snippets, html, css, javascript
 Contributors: Ajay, webberzone
 Donate link: https://webberzone.com/go/donate-wz
-Stable tag: 2.4.7
+Stable tag: 2.5.0
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -108,6 +108,8 @@ WebberZone Snippetz is one of the many plugins developed by WebberZone. Check ou
 
 = 2.5.0 =
 
+Release date: 1 January 2027
+
 **Added**
 
 * Per-snippet setting that lets authors and editors insert a snippet. Defaults to on.
@@ -122,110 +124,6 @@ WebberZone Snippetz is one of the many plugins developed by WebberZone. Check ou
 
 * Invalid settings imports now leave saved settings intact.
 
-= 2.4.7 =
-
-**Changed**
-
-* Settings reset confirmations now use accessible dialogs.
-
-**Fixed**
-
-* Pressing Enter in the setup wizard went to the previous step instead of advancing.
-* Settings links with a `tab` parameter opened the first tab instead.
-* Settings tab scripts could break tabbed fields on post edit screens.
-* Some settings screen text, including search messages, could not be translated.
-* Screen readers did not announce labels for some meta box fields and option groups.
-
-= 2.4.6 =
-
-**Security**
-
-* Password-protected snippets are not rendered to visitors who cannot edit them.
-
-
-= 2.4.5 =
-
-Release date: 21 November 2026
-
-**Added**
-
-* Save Changes button in the settings navigation.
-
-**Fixed**
-
-* Backslashes were stripped from settings values when they were saved.
-* A single-value setting that received an array, for example from a modified form submission, could trigger a PHP error on save.
-
-= 2.4.4 =
-
-Release date: 3 November 2026
-
-**Security**
-
-* Hardened snippet rendering in blocks and shortcodes.
-
-**Fixed**
-
-* `[ata_reading_time]` with `wpm="0"` caused a fatal error.
-
-= 2.4.3 =
-
-Release date: 8 October 2026
-
-**Fixed**
-
-* Settings field labels were not linked to their fields, so clicking a label did not focus the field and screen readers did not announce the label.
-* `ata_update_option()` and `ata_delete_option()` failed with a PHP error when the stored settings option was not an array.
-
-= 2.4.2 =
-
-Release date: 10 September 2026
-
-**Changed**
-
-* Setting defaults are now resolved from a single lightweight list instead of building every settings field, so reading an option early in the page load no longer risks loading translations too early.
-
-**Security**
-
-* Hardened textarea sanitization in the Settings API.
-* Settings values are now sanitized against their field type on import, including previously unhandled field types.
-
-**Fixed**
-
-* Fixed the `ata_settings_defaults` filter being ignored when a default was read outside the admin area.
-* Fixed settings on a multisite network reading another site's values in the same request after a `switch_to_blog()` call, such as during network activation.
-* Fixed the settings wizard silently dropping repeater field rows on save.
-* Fixed PHP 8.6 compatibility notices from `trim()`/`ltrim()`/`rtrim()` calls without an explicit character list.
-
-= 2.4.1 =
-
-Release date: 9 August 2026
-
-**Added**
-
-* Settings search box that filters settings across all tabs as you type.
-* Default value shown alongside each setting.
-
-**Changed**
-
-* Tested with WordPress 7.1. Raised the minimum supported WordPress version to 6.7.
-* Refreshed the settings screen with vertical tabs and toggle-switch checkboxes (WebberZone Settings API v2.11.0).
-* Versioned the admin settings and banner stylesheets against the plugin version so browsers pick up changes immediately.
-* Switching settings tabs scrolls smoothly back to the top of the page.
-
-**Fixed**
-
-* The admin banner extended past the right edge of the settings page and overlapped the tab content.
-* The default value label was wrong for select and radio options whose value is an empty string.
-
-= 2.4.0 =
-
-Release date: 6 July 2026
-Release post: https://webberzone.com/announcements/snippetz-v2-4-0/
-
-**Added**
-
-* Insert Snippet button in the Classic Editor for selecting and inserting a snippet shortcode.
 
 = Earlier versions =
 
