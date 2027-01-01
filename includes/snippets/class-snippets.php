@@ -89,6 +89,8 @@ class Snippets {
 
 		Hook_Registry::add_action( 'init', array( $this, 'register_post_type' ), 0 );
 		Hook_Registry::add_action( 'init', array( $this, 'register_taxonomy' ), 0 );
+		Hook_Registry::add_action( 'rest_api_init', array( REST_Controller::class, 'register_selector_routes' ) );
+		Hook_Registry::add_filter( 'wp_insert_post_data', array( Functions::class, 'restrict_block_snippet_insertions' ), 10, 2 );
 
 		Hook_Registry::add_filter( 'wp_editor_settings', array( $this, 'wp_editor_settings' ), 10, 2 );
 		Hook_Registry::add_filter( 'the_content', array( $this, 'remove_wpautop' ), 0 );
@@ -159,24 +161,24 @@ class Snippets {
 			'feeds'      => false,
 		);
 		$args    = array(
-			'label'                     => __( 'Snippet', 'add-to-all' ),
-			'description'               => __( 'WebberZone Snippetz', 'add-to-all' ),
-			'labels'                    => $labels,
-			'supports'                  => array( 'title', 'editor', 'revisions', 'custom-fields' ),
-			'taxonomies'                => array( 'ata_snippets_category' ),
-			'hierarchical'              => false,
-			'public'                    => false,
-			'show_ui'                   => true,
-			'menu_position'             => 5,
-			'menu_icon'                 => 'dashicons-editor-code',
-			'show_in_admin_bar'         => true,
-			'show_in_nav_menus'         => false,
-			'can_export'                => true,
-			'has_archive'               => false,
-			'exclude_from_search'       => true,
-			'publicly_queryable'        => false,
-			'rewrite'                   => $rewrite,
-			'capabilities'              => array(
+			'label'                 => __( 'Snippet', 'add-to-all' ),
+			'description'           => __( 'WebberZone Snippetz', 'add-to-all' ),
+			'labels'                => $labels,
+			'supports'              => array( 'title', 'editor', 'revisions', 'custom-fields' ),
+			'taxonomies'            => array( 'ata_snippets_category' ),
+			'hierarchical'          => false,
+			'public'                => false,
+			'show_ui'               => true,
+			'menu_position'         => 5,
+			'menu_icon'             => 'dashicons-editor-code',
+			'show_in_admin_bar'     => true,
+			'show_in_nav_menus'     => false,
+			'can_export'            => true,
+			'has_archive'           => false,
+			'exclude_from_search'   => true,
+			'publicly_queryable'    => false,
+			'rewrite'               => $rewrite,
+			'capabilities'          => array(
 				'publish_posts'       => 'manage_options',
 				'edit_posts'          => 'manage_options',
 				'edit_others_posts'   => 'manage_options',
@@ -187,25 +189,12 @@ class Snippets {
 				'delete_post'         => 'manage_options',
 				'read_post'           => 'manage_options',
 			),
-			'show_in_rest'              => true,
-			'rest_base'                 => 'snippets',
-			'rest_controller_class'     => 'WP_REST_Posts_Controller',
-			'template'                  => array(),
-			'template_lock'             => false,
-			// Add custom REST API permissions.
-			'rest_namespace'            => 'webberzone/v1',
-			'rest_meta_fields'          => array( '_ata_snippet_type' ),
-			'rest_permissions_callback' => function () {
-				// Block access if user is not logged in or not an admin.
-				if ( ! is_user_logged_in() || ! current_user_can( 'manage_options' ) ) {
-					return new \WP_Error(
-						'rest_forbidden',
-						esc_html__( 'You are not allowed to access this resource.', 'add-to-all' ),
-						array( 'status' => rest_authorization_required_code() )
-					);
-				}
-				return true;
-			},
+			'show_in_rest'          => true,
+			'rest_base'             => 'snippets',
+			'rest_controller_class' => REST_Controller::class,
+			'template'              => array(),
+			'template_lock'         => false,
+			'rest_namespace'        => 'webberzone/v1',
 		);
 
 		/**
@@ -365,7 +354,7 @@ class Snippets {
 	public function insert_snippet_button( $editor_id ) {
 		$screen = get_current_screen();
 
-		if ( ! $screen instanceof \WP_Screen || $this->post_type === $screen->post_type || $screen->is_block_editor() ) {
+		if ( ! $screen instanceof \WP_Screen || $this->post_type === $screen->post_type || $screen->is_block_editor() || ! current_user_can( 'edit_posts' ) ) {
 			return;
 		}
 
@@ -385,19 +374,11 @@ class Snippets {
 	public function insert_snippet_modal() {
 		$screen = get_current_screen();
 
-		if ( ! $screen instanceof \WP_Screen || $this->post_type === $screen->post_type || $screen->is_block_editor() ) {
+		if ( ! $screen instanceof \WP_Screen || $this->post_type === $screen->post_type || $screen->is_block_editor() || ! current_user_can( 'edit_posts' ) ) {
 			return;
 		}
 
-		$snippets = get_posts(
-			array(
-				'post_type'      => $this->post_type,
-				'post_status'    => 'publish',
-				'posts_per_page' => -1,
-				'orderby'        => 'title',
-				'order'          => 'ASC',
-			)
-		);
+		$snippets = Functions::get_selector_snippets();
 		?>
 		<div id="ata-insert-snippet-modal" style="display:none;">
 			<div style="padding:16px;">

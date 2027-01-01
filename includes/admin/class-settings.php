@@ -288,6 +288,10 @@ class Settings {
 					continue;
 				}
 
+				if ( ! is_scalar( $input[ $key ] ) && ! ( is_array( $input[ $key ] ) && in_array( $type, array( 'repeater', 'multicheck', 'posttypes', 'taxonomies' ), true ) ) ) {
+					return array();
+				}
+
 				if ( isset( $setting['sanitize_callback'] ) && is_callable( $setting['sanitize_callback'] ) ) {
 					$output[ $key ] = call_user_func( $setting['sanitize_callback'], $input[ $key ] );
 					continue;

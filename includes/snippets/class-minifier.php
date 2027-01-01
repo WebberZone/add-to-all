@@ -183,6 +183,61 @@ class Minifier {
 	}
 
 	/**
+	 * Remove publicly cached files for a snippet.
+	 *
+	 * @param int $post_id Snippet ID.
+	 */
+	public static function delete_snippet_assets( $post_id ) {
+		foreach ( array( 'css', 'js' ) as $type ) {
+			$file = self::get_snippet_path( $post_id, $type );
+			if ( is_file( $file ) ) {
+				wp_delete_file( $file );
+			}
+		}
+		delete_post_meta( $post_id, '_ata_snippet_file' );
+	}
+
+	/**
+	 * Remove combined files before rebuilding them.
+	 */
+	public static function invalidate_combined_assets() {
+		foreach ( array( 'css', 'js' ) as $type ) {
+			$file = self::get_upload_path( 'combined.min.' . $type );
+			if ( is_file( $file ) ) {
+				wp_delete_file( $file );
+			}
+			delete_option( 'ata_combined_' . $type . '_url' );
+		}
+	}
+
+	/**
+	 * Remove assets generated before snippet visibility was checked.
+	 */
+	public static function reconcile_public_assets() {
+		if ( get_option( 'ata_assets_visibility_checked' ) ) {
+			return;
+		}
+
+		$dir   = self::get_upload_path();
+		$files = glob( $dir . '*.min.*' );
+		if ( false === $files ) {
+			return;
+		}
+
+		foreach ( $files as $file ) {
+			if ( preg_match( '/^snippet-([1-9][0-9]*)\.min\.(?:css|js)$/D', basename( $file ), $matches ) &&
+				! Functions::is_public_snippet( get_post( (int) $matches[1] ) ) && is_file( $file ) && ! wp_delete_file( $file ) ) {
+				return;
+			}
+		}
+
+		self::invalidate_combined_assets();
+		if ( ! is_file( $dir . 'combined.min.css' ) && ! is_file( $dir . 'combined.min.js' ) ) {
+			update_option( 'ata_assets_visibility_checked', 1, false );
+		}
+	}
+
+	/**
 	 * Clear snippet file URL meta for all snippets.
 	 *
 	 * @since 2.3.0
@@ -283,7 +338,7 @@ class Minifier {
 
 		$combined_content = '';
 		foreach ( $snippets as $snippet ) {
-			if ( ! $snippet instanceof \WP_Post ) {
+			if ( ! Functions::is_public_snippet( $snippet ) ) {
 				continue;
 			}
 			if ( Functions::get_snippet_type( $snippet ) === $type ) {
